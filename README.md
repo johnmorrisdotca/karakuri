@@ -687,7 +687,7 @@ Ideas, bug reports and pull requests are welcome in the [issues](https://github.
 
 ## Changes
 
-Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.3.0, adds French to every game's words.
+Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.3.1, puts a colon after the French labels on the game screens.
 
 ## Licence
 

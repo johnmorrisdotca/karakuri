@@ -4,6 +4,12 @@ All notable changes to this package are written here, newest first, in the form 
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-06
+
+### Fixed
+
+- French wording from the French review: the seven game-screen labels (arm length, cuts, ink, pins, slots, pours, moves) read as a label and a colon, and "Coupes" is now "Nombre de coupes".
+
 ## [0.3.0] - 2026-12-06
 
 ### Added

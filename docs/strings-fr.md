@@ -23,33 +23,33 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `statusPlaying` | Playing. | Partie en cours. |
 | `statusWon` | Level won. | Niveau réussi. |
 | `statusLost` | Level lost. | Niveau perdu. |
-| `saveDraw` | Draw one line · ink left {ink}% | Tracez une seule ligne · encre restante {ink} % |
+| `saveDraw` | Draw one line · ink left {ink}% | Tracez une seule ligne · encre restante : {ink} % |
 | `saveSafe` | Keep him safe for {s} s | Gardez-le à l'abri pendant {s} s |
 | `saveWon` | Safe! The line kept the danger off for three seconds. | À l'abri! La ligne a tenu le danger à distance pendant trois secondes. |
 | `saveLostBee` | The bees got him. Close the line in round him on the side they come from. | Les abeilles l'ont eu. Fermez la ligne autour de lui du côté d'où elles viennent. |
 | `saveLostRock` | A rock got him. Put a roof over his head. | Une roche l'a eu. Mettez un toit au-dessus de sa tête. |
 | `saveLostFell` | He fell off. Draw a line that does not push him over the edge. | Il est tombé. Tracez une ligne qui ne le pousse pas dans le vide. |
-| `grabArm` | Arm left {left}% | Bras restant {left} % |
+| `grabArm` | Arm left {left}% | Longueur de bras restante : {left} % |
 | `grabWon` | Got the star! | L'étoile est attrapée! |
 | `grabLost` | Zap! The arm touched something red. Keep it clear of the red blobs and the laser beams. | Zap! Le bras a touché quelque chose de rouge. Gardez-le loin des boules rouges et des rayons laser. |
-| `ropeCuts` | Cuts {n} | Coupes {n} |
+| `ropeCuts` | Cuts {n} | Nombre de coupes : {n} |
 | `ropeWonOne` | The lantern is home after 1 cut. | La lanterne est arrivée après 1 coupe. |
 | `ropeWon` | The lantern is home after {n} cuts. | La lanterne est arrivée après {n} coupes. |
 | `ropeLost` | The lantern fell into the pit. Cut at a different moment, or a different rope first. | La lanterne est tombée dans le trou. Coupez à un autre moment, ou coupez d'abord une autre corde. |
-| `pinPins` | Pins left {left} of {n} | Goupilles restantes {left} sur {n} |
+| `pinPins` | Pins left {left} of {n} | Goupilles restantes : {left} sur {n} |
 | `pinWon` | Saved! You pulled {n} pins. | Sauvé! Vous avez tiré {n} goupilles. |
 | `pinWonOne` | Saved! You pulled 1 pin. | Sauvé! Vous avez tiré 1 goupille. |
 | `pinLostLava` | The lava got the hero. Think about which pin lets the lava go, and which one it falls on. | La lave a eu le héros. Réfléchissez : quelle goupille libère la lave, et sur laquelle elle tombe. |
 | `pinLostSpikes` | The hero landed on the spikes. Something has to make a safe landing first. | Le héros est tombé sur les pics. Il faut d'abord préparer un endroit sûr où atterrir. |
 | `pinLostFell` | The hero fell out of the shaft. | Le héros est tombé hors du puits. |
-| `nutsSlots` | Slots {used} of {slots} · plates left {left} | Emplacements {used} sur {slots} · plaques restantes {left} |
+| `nutsSlots` | Slots {used} of {slots} · plates left {left} | Emplacements : {used} sur {slots} · plaques restantes : {left} |
 | `nutsWon` | Every plate has fallen, in {n} screws. | Toutes les plaques sont tombées, en {n} vis. |
 | `nutsLost` | All {slots} slots are full and plates are still on. Finish one plate at a time, so its screws fall with it and free their slots. | Les {slots} emplacements sont pleins et il reste des plaques. Finissez une plaque à la fois : ses vis tombent avec elle et libèrent leurs emplacements. |
-| `tubePours` | Pours {n} | Transvasements {n} |
+| `tubePours` | Pours {n} | Transvasements : {n} |
 | `tubeWonOne` | Every tube is one colour, in 1 pour. | Chaque tube n'a qu'une couleur, en 1 transvasement. |
 | `tubeWon` | Every tube is one colour, in {n} pours. | Chaque tube n'a qu'une couleur, en {n} transvasements. |
 | `tubeLost` | No pour is left that does anything. Try again, and keep the empty tube free as long as you can. | Aucun transvasement utile ne reste. Réessayez, et gardez le tube vide libre le plus longtemps possible. |
-| `gridMoves` | Moves {used} of {limit} · fewest possible {fewest} | Coups {used} sur {limit} · minimum possible {fewest} |
+| `gridMoves` | Moves {used} of {limit} · fewest possible {fewest} | Coups : {used} sur {limit} · minimum possible : {fewest} |
 | `gridWon` | The key is out, in {used} moves. The fewest possible is {fewest}. | La clé est sortie, en {used} coups. Le minimum possible est {fewest}. |
 | `gridWonBest` | The key is out in {used} moves: the fewest possible! | La clé est sortie en {used} coups : le minimum possible! |
 | `gridLost` | Out of moves: all {limit} are used. Try again, and slide the blocks that are in the key's way first. | Plus de coups : les {limit} sont utilisés. Réessayez, et faites d'abord glisser les blocs qui bloquent la clé. |

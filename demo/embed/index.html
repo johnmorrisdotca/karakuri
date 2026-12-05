@@ -2,8 +2,8 @@
 import "../dist/element-define.js";
 import { KARAKURI_GAME_IDS, KARAKURI_GAMES } from "../dist/games.js";
 const query=new URLSearchParams(location.search),board=document.createElement("karakuri-board"),game=KARAKURI_GAME_IDS.includes(query.get("game"))?query.get("game"):"tube-sort";board.setAttribute("game",game);board.setAttribute("size","medium");
-for(const[name,choices]of[["theme",["auto","light","dark"]],["size",["small","medium","large"]],["lang",["en","ja"]],["ui",["full","board"]],["clock",["real","manual"]]])if(choices.includes(query.get(name)))board.setAttribute(name,query.get(name));
+for(const[name,choices]of[["theme",["auto","light","dark"]],["size",["small","medium","large"]],["lang",["en","ja","fr"]],["ui",["full","board"]],["clock",["real","manual"]]])if(choices.includes(query.get(name)))board.setAttribute(name,query.get(name));
 for(const[name,min,max]of[["width",100,2000],["level",1,KARAKURI_GAMES[game].levels],["keyboard-step",1,100]]){const value=query.get(name);if(value!==null&&/^\d+$/.test(value)&&Number(value)>=min&&Number(value)<=max)board.setAttribute(name,value);}
-for(const name of["controls","keyboard"])if(query.has(name)&&["","true","on","1","false","off","no","0"].includes(query.get(name).trim().toLowerCase()))board.setAttribute(name,query.get(name));const label=query.get("label");if(label!==null&&label.length<=200)board.setAttribute("label",label);if(query.get("lang")==="ja")document.documentElement.lang="ja";
+for(const name of["controls","keyboard"])if(query.has(name)&&["","true","on","1","false","off","no","0"].includes(query.get(name).trim().toLowerCase()))board.setAttribute(name,query.get(name));const label=query.get("label");if(label!==null&&label.length<=200)board.setAttribute("label",label);if(["ja","fr"].includes(query.get("lang")))document.documentElement.lang=query.get("lang");
 for(const type of["karakuri-load","karakuri-status","karakuri-change","karakuri-error"])board.addEventListener(type,event=>{if(parent!==window)parent.postMessage({type:event.type,detail:JSON.parse(JSON.stringify(event.detail))},"*");});document.body.append(board);
 </script></body></html>

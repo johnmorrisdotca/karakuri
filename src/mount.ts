@@ -108,7 +108,13 @@ function ensureStyle(host: HTMLElement): void {
 }
 
 const pageLanguage = (): KarakuriLanguage =>
-  typeof document !== "undefined" && document.documentElement.lang.toLowerCase().startsWith("ja") ? "ja" : "en";
+  typeof document === "undefined"
+    ? "en"
+    : document.documentElement.lang.toLowerCase().startsWith("ja")
+      ? "ja"
+      : document.documentElement.lang.toLowerCase().startsWith("fr")
+        ? "fr"
+        : "en";
 
 /** Where a pointer event is in the controller's own units. */
 function toWorld(canvas: HTMLCanvasElement, c: Controller, event: PointerEvent): Point {

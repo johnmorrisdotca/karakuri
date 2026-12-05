@@ -177,33 +177,40 @@ describe("the README's promises", () => {
     expect(limits).toContain("`Math.sqrt`");
   });
 
-  it("keeps docs/strings-ja.md as the games' words, English beside Japanese (pnpm docs:make rewrites it)", () => {
-    const cell = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
-    const lines = [
-      "# Karakuri's words, in English and Japanese",
-      "",
-      "Made from `src/strings.ts` (and the stories' words in `src/storyWords.ts`) by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
-      "",
-      "**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please",
-      "open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown.",
-      "",
-      "| Name | English | Japanese |",
-      "| --- | --- | --- |",
-    ];
-    for (const key of Object.keys(KARAKURI_STRINGS.en))
-      lines.push(`| \`${key}\` | ${cell(KARAKURI_STRINGS.en[key])} | ${cell(KARAKURI_STRINGS.ja[key] ?? "")} |`);
-    const made = `${lines.join("\n")}\n`;
-    if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
-    expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
-  });
+  for (const [code, name] of [
+    ["ja", "Japanese"],
+    ["fr", "French"],
+  ])
+    it(`keeps docs/strings-${code}.md as the games' words, English beside ${name} (pnpm docs:make rewrites it)`, () => {
+      const cell = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
+      const lines = [
+        `# Karakuri's words, in English and ${name}`,
+        "",
+        "Made from `src/strings.ts` (and the stories' words in `src/storyWords.ts`) by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+        "",
+        `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
+        "open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown.",
+        "",
+        `| Name | English | ${name} |`,
+        "| --- | --- | --- |",
+      ];
+      for (const key of Object.keys(KARAKURI_STRINGS.en))
+        lines.push(`| \`${key}\` | ${cell(KARAKURI_STRINGS.en[key])} | ${cell(KARAKURI_STRINGS[code][key] ?? "")} |`);
+      const made = `${lines.join("\n")}\n`;
+      if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
+      expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
+    });
 
-  it("has Japanese for every English word, and the same {names} in both", () => {
-    for (const key of Object.keys(KARAKURI_STRINGS.en)) {
-      expect(KARAKURI_STRINGS.ja[key], key).toBeTruthy();
-      const names = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
-      expect(names(KARAKURI_STRINGS.ja[key]), key).toEqual(names(KARAKURI_STRINGS.en[key]));
+  it("has Japanese and French for every English word, and the same {names} in each", () => {
+    for (const language of ["ja", "fr"]) {
+      for (const key of Object.keys(KARAKURI_STRINGS.en)) {
+        expect(KARAKURI_STRINGS[language][key], `${language} ${key}`).toBeTruthy();
+        const names = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
+        expect(names(KARAKURI_STRINGS[language][key]), `${language} ${key}`).toEqual(names(KARAKURI_STRINGS.en[key]));
+      }
+      for (const key of Object.keys(KARAKURI_STRINGS[language]))
+        expect(KARAKURI_STRINGS.en[key], `${language} ${key}`).toBeDefined();
     }
-    for (const key of Object.keys(KARAKURI_STRINGS.ja)) expect(KARAKURI_STRINGS.en[key], key).toBeDefined();
   });
 
   it("names, rules and counts every game, once each, and every game has levels", () => {

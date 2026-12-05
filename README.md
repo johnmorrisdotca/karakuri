@@ -3,7 +3,7 @@
 <h1 align="center">Karakuri <sub>からくり</sub> — Physics and hyper-casual puzzle games</h1>
 
 <p align="center"><strong>Eight small puzzle games for JavaScript and TypeScript.</strong><br>
-Draw a shield, pull the pins, unscrew the plates, stretch an arm round pegs, slide the blocks, cut the ropes, pour the tubes and choose the tool: each game played by finger or mouse in any page, each with five levels (four for the story) that step up, a clear win and a clear loss, and a restart. The four physics games share one small deterministic physics core that gives the same frames in every browser. The rules of every game are pure functions on plain data, and every level is proved by the tests. In English and Japanese. No dependencies.</p>
+Draw a shield, pull the pins, unscrew the plates, stretch an arm round pegs, slide the blocks, cut the ropes, pour the tubes and choose the tool: each game played by finger or mouse in any page, each with five levels (four for the story) that step up, a clear win and a clear loss, and a restart. The four physics games share one small deterministic physics core that gives the same frames in every browser. The rules of every game are pure functions on plain data, and every level is proved by the tests. In English, Japanese and French. No dependencies.</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/karakuri/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/karakuri/actions/workflows/ci.yml/badge.svg"></a>
@@ -11,7 +11,7 @@ Draw a shield, pull the pins, unscrew the plates, stretch an arm round pegs, sli
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/karakuri/docs/api/main/index.html"><img alt="19.0 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-19.0%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/karakuri/docs/api/main/index.html"><img alt="21.9 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-21.9%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/karakuri#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -72,7 +72,7 @@ const { solution } = tubeSort.solveTubes(TUBE_SORT_LEVELS[1].tubes);   // a way 
 ## Who it is for
 
 - **Game and puzzle sites** that want small games with the rules already right: levels everybody plays alike, a win and a loss that
-  mean something, a finger-sized board, and the words in English and Japanese. A game can be shown with its own buttons (`ui: "board"`) and listened to through one event.
+  mean something, a finger-sized board, and the words in English, Japanese and French. A game can be shown with its own buttons (`ui: "board"`) and listened to through one event.
 - **Anyone who wants a small, deterministic 2D physics** in the browser or on a server: rigid bodies of circles and capsules, rope chains and a
   particle liquid that give the same frames everywhere, held by tests that compare whole simulations bit for bit between Node, Chromium and WebKit.
 - **Teachers and parents**: nothing is timed against you except where the game says, the words are plain, nothing worse than a splash ever happens, and a loss always offers another try.
@@ -84,7 +84,7 @@ const { solution } = tubeSort.solveTubes(TUBE_SORT_LEVELS[1].tubes);   // a way 
 - **By finger or mouse**, phone and desk. A game that only needs taps leaves the page its own scrolling; one that reads a drag stops it only on the board. Nothing on a board can be selected, dragged or double-tapped.
 - **Fast on a phone**: the physics games run at 60 frames a second on a Chromium phone slowed four times; no blur is drawn anywhere (a blurred shadow cost forty times as much in software rendering).
 - **Light and dark** that follow the page, a custom property for each colour, and the family's table cloths.
-- **English and Japanese** words for every game, board and button, listed in [docs/strings-ja.md](./docs/strings-ja.md).
+- **English, Japanese and French** words for every game, board and button, listed in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md).
 - **Zero dependencies**, for the package and for what it draws: every picture is drawn in code.
 
 ### What's in it
@@ -578,7 +578,7 @@ with a finger (Chromium's touch events) and with the mouse.
 
 ## Languages
 
-The words are English and Japanese: the games' names and rules, the buttons, every line a game says as it goes, the tools and stories of Choice Story, and what is drawn on the canvas. The Japanese has not yet been read by a native reader: corrections are welcome as a *Fix a translation* issue.
+The words are English, Japanese and French (chosen by `lang`, or any `ja-*` or `fr-*` page): the games' names and rules, the buttons, every line a game says as it goes, the tools and stories of Choice Story, and what is drawn on the canvas. The demo page switches between English and Japanese; its builder and embed page also offer French. The Japanese and French have not yet been read by a native reader: corrections are welcome as a *Fix a translation* issue.
 
 ## Roadmap
 
@@ -687,7 +687,7 @@ Ideas, bug reports and pull requests are welcome in the [issues](https://github.
 
 ## Changes
 
-Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.2.1, changes nothing a player sees.
+Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.3.0, adds French to every game's words.
 
 ## Licence
 

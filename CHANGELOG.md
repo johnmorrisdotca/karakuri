@@ -4,6 +4,12 @@ All notable changes to this package are written here, newest first, in the form 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-06
+
+### Added
+
+- French: every game's words, the buttons, the lines each game says, and the Choice Story tools and stories (`KARAKURI_STRINGS.fr`, in `src/strings-fr.data.ts`), chosen by `lang="fr"` or a page in any `fr-*` language. The builder and embed page offer French. Every French string is listed beside its English in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`.
+
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
 
 ## [0.2.1] - 2026-10-31
@@ -84,6 +90,7 @@ Nothing that was exported has changed.
 - **Save the Character**: draw one line to shelter the character, let go, and the line falls on the package's physics while bees fly at him and rocks fall; keep him safe for three seconds. Five levels (bees along the ground, rocks, a narrow ledge, a pit, a small ledge with no floor), each with a recorded winning line chosen so that its neighbours also win, and a recorded loss.
 - **Choice Story**: four small stories of three stages each (a rainy walk, a night in a cave, a snow day, treasure island), two tools to choose from at each stage, one of which helps. The right tool plays a little animation and moves on; the wrong one plays a harmless slapstick failure, says why in plain words, and the stage is tried again. Every word and every tool name is in English and Japanese, and a test refuses a failure that harms anyone.
 
-[Unreleased]: https://github.com/johnmorrisdotca/karakuri/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/karakuri/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/johnmorrisdotca/karakuri/compare/v0.2.1...v0.3.0
 [0.2.0]: https://github.com/johnmorrisdotca/karakuri/compare/v0.1.2...v0.2.0
 [0.1.1]: https://github.com/johnmorrisdotca/karakuri/compare/v0.1.0...v0.1.1

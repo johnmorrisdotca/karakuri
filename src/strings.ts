@@ -1,11 +1,13 @@
 /**
- * THE WORDS KARAKURI SAYS, in English and Japanese: the buttons and the lines of the player, what a screen reader hears
+ * THE WORDS KARAKURI SAYS, in English, Japanese and French: the buttons and the lines of the player, what a screen reader hears
  * of a board, the name and the rules of each game, and what each game says as it goes. Plain data, so a page can read
- * them, replace a few, or add a language of its own beside these two.
+ * them, replace a few, or add a language of its own beside these.
  *
  * `{name}` in a line is a value filled in; a line `foo` that has a `fooOne` beside it is said as `fooOne` when its `{n}` is 1.
  */
+
 import { STORY_STRINGS } from "./story-words.ts";
+import { FR } from "./strings-fr.data.ts";
 
 /** The native English or Japanese puzzle-player language.
  *
@@ -17,9 +19,9 @@ import { STORY_STRINGS } from "./story-words.ts";
  * console.log(value);
  * ```
  */
-export type KarakuriLanguage = "en" | "ja";
+export type KarakuriLanguage = "en" | "ja" | "fr";
 
-const BASE_STRINGS: Record<KarakuriLanguage, Record<string, string>> = {
+const BASE_STRINGS: Record<"en" | "ja", Record<string, string>> = {
   en: {
     restart: "Restart",
     tryAgain: "Try again",
@@ -175,11 +177,12 @@ const BASE_STRINGS: Record<KarakuriLanguage, Record<string, string>> = {
 export const KARAKURI_STRINGS: Record<KarakuriLanguage, Record<string, string>> = {
   en: { ...BASE_STRINGS.en, ...STORY_STRINGS.en },
   ja: { ...BASE_STRINGS.ja, ...STORY_STRINGS.ja },
+  fr: FR,
 };
 
 /** The words for `key` in `lang`, with each `{name}` filled from `values`; English when the language has none; the key itself when nobody has.
  *
- * @param lang - The native English or Japanese language.
+ * @param lang - The language: English, Japanese or French.
  * @param key - The native localized-message key.
  * @param values - Numbers to hash, or localized-message placeholders specified by the signature.
  * @returns The words for `key` in `lang`, with each `{name}` filled from `values`; English when the language has none; the key itself when nobody has.

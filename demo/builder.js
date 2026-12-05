@@ -74,7 +74,7 @@ const options = [
     choices: KARAKURI_GAME_IDS,
     control: "select",
     choiceLabels: Object.fromEntries(
-      ["en", "ja"].map((lang) => [
+      ["en", "ja", "fr"].map((lang) => [
         lang,
         Object.fromEntries(KARAKURI_GAME_IDS.map((game) => [game, say(lang, `game_${wordKey(game)}`)])),
       ]),
@@ -141,7 +141,7 @@ const options = [
     "choice",
     ["Language", "Controls and spoken game information."],
     ["読み上げる言語", "操作ボタンとゲーム情報の読み上げに使います。"],
-    { choices: ["en", "ja"] },
+    { choices: ["en", "ja", "fr"] },
   ),
   row(
     "label",

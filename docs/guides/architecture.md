@@ -49,6 +49,7 @@ src/
 ├── stretch-grabber.levels.ts
 ├── stretch-grabber.ts
 ├── strings.ts
+├── strings-fr.data.ts
 ├── style.ts
 ├── theme.ts
 ├── tube-sort-view.ts

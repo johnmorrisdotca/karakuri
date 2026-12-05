@@ -279,7 +279,11 @@ export class KarakuriBoard extends ElementBase {
       const asked = Number(this.getAttribute("level") ?? this.#options.level ?? 1);
       const level = Number.isFinite(asked) ? Math.min(KARAKURI_GAMES[game].levels, Math.max(1, Math.round(asked))) : 1;
       const language = this.getAttribute("lang") ?? this.#options.lang ?? this.ownerDocument.documentElement.lang;
-      const lang: KarakuriLanguage = language.toLowerCase().startsWith("ja") ? "ja" : "en";
+      const lang: KarakuriLanguage = language.toLowerCase().startsWith("ja")
+        ? "ja"
+        : language.toLowerCase().startsWith("fr")
+          ? "fr"
+          : "en";
       const on = (name: string, fallback = true): boolean =>
         this.hasAttribute(name)
           ? !["false", "off", "0", "no"].includes(this.getAttribute(name)!.trim().toLowerCase())

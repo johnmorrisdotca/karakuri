@@ -79,7 +79,7 @@ export interface Theme {
   dark: boolean;
   font: string;
   /** The language words drawn on the canvas are in. */
-  lang: "en" | "ja";
+  lang: "en" | "ja" | "fr";
 }
 
 /** What the player reads in the bar above the board.

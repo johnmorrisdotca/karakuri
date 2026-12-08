@@ -47,7 +47,6 @@ test("API anchors lead through a reference and back to the native table", async 
   await expect(page.locator("h1")).toContainText("createWorld");
   await expect(page.locator("main")).toContainText("options");
   await page.locator("header kazoku-menu.fam-menu button.opener").click();
-  await page.locator("header kazoku-menu.fam-menu button.opener").click();
   await page.locator('header .lang a[data-lang="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await page.getByRole("link", { name: "デモ", exact: true }).click();

@@ -82,6 +82,8 @@ test("Restart starts the whole story again, and a tap outside the two tools does
 
 test("the words are in Japanese when the page is", async ({ page }) => {
   await open(page, "?game=choice-story&level=1&lang=ja");
-  await page.locator('[data-lang="ja"]').click();
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   await expect(page.locator(`${at("board")} ${at("info")}`)).toContainText("雨");
 });

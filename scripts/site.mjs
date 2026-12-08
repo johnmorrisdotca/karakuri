@@ -85,6 +85,7 @@ const page = `<!doctype html>
       ${familyFooter({ id })}
     </main>
     <script>${FAMILY_SCRIPT}</script>
+    <script type="module" src="kazoku-parts.js"></script>
     <script type="module" src="demo.js"></script>
   </body>
 </html>

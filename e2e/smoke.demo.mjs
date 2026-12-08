@@ -53,10 +53,14 @@ test("the language chooser speaks Japanese and the choice survives a reload, as 
   page,
 }) => {
   const errors = await open(page, "?game=grid-escape");
-  await page.locator('[data-lang="ja"]').click();
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   await expect(page.locator(at("game-grid-escape"))).toHaveText("ブロック脱出");
   await expect(page.locator(`${at("board")} .kk-title`)).toHaveText("ブロック脱出");
-  await page.locator('[data-lang="en"]').click();
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="en"]').click();
+  await page.keyboard.press("Escape");
   await expect(page.locator(at("game-grid-escape"))).toHaveText("Grid Escape");
   expect(errors).toEqual([]);
 });
@@ -80,7 +84,9 @@ test("a status event carries the level's line as words, in the language chosen, 
   expect(english.status).toBe("playing");
   expect(english.text).toBe("");
   expect(english.info.length).toBeGreaterThan(0);
-  await page.locator('[data-lang="ja"]').click();
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   await page.locator(`${at("board")} [data-testid="restart"]`).click();
   const japanese = await page.evaluate(() => window.__events.at(-1));
   expect(japanese.info).not.toBe(english.info);

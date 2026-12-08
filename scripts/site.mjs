@@ -2,8 +2,6 @@
 // shared header and footer, with the family's stylesheet, Karakuri's own, the page's script and the
 // compiled library beside it.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-
-import { API_CSS, apiPage } from "./api.mjs";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -12,7 +10,8 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
-} from "./family-template.mjs";
+} from "@johnmorrisdotca/kazoku-ui/family-template";
+import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "karakuri";

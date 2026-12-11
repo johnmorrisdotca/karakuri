@@ -14,7 +14,7 @@ export const KARAKURI_THEMES = {
     board: "#f6f1e6",
     deep: "#e4dcc9",
     ink: "#2b2a28",
-    muted: "#8a8473",
+    muted: "#6f695a",
     accent: "#2f6f55",
     good: "#2f8f5b",
     bad: "#c2453a",

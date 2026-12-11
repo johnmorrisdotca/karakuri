@@ -296,7 +296,9 @@ const PROBLEMS: Record<ProblemId, ProblemDrawer> = {
       g.stroke();
     }
   },
-  dark() {},
+  dark() {
+    // The dark scene's background is drawn with the moving figure.
+  },
   gap(g, theme, solved) {
     // A chasm in the path, and a plank over it once it is solved.
     g.fillStyle = "#14151f";

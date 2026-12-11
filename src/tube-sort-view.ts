@@ -70,8 +70,8 @@ export function tubeSortController(level: number): Controller {
     get animating(): boolean {
       return flight !== null || shake !== null || picked >= 0 || (state.status !== "playing" && ended < 60);
     },
-    pointerDown() {},
-    pointerMove() {},
+    pointerDown: () => undefined,
+    pointerMove: () => undefined,
     pointerUp(p) {
       if (state.status !== "playing") return;
       const tube = tubeAt(p);
@@ -102,7 +102,7 @@ export function tubeSortController(level: number): Controller {
       picked = -1;
       ended = 0;
     },
-    pointerCancel() {},
+    pointerCancel: () => undefined,
     tick() {
       if (flight !== null) {
         flight.t += 1;

@@ -13,11 +13,11 @@ const TYPES = {
   ".svg": "image/svg+xml",
 };
 
-/** Serve `site/` to a page at http://karakuri.test/. */
+/** Serve `site/` at the configured base URL. */
 export async function serve(page) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
-  await page.route("http://karakuri.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -42,7 +42,7 @@ export const at = (id) => `[data-testid="${id}"]`;
 export async function open(page, query = "") {
   const errors = listen(page);
   await serve(page);
-  await page.goto(`http://karakuri.test/${query}`);
+  await page.goto(`/${query}`);
   await page.waitForSelector(`${at("board")} canvas.kk-canvas`);
   // The whole board in view, so that a finger put down on it lands on the screen.
   await page.evaluate(() =>

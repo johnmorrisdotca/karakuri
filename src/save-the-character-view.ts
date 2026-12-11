@@ -138,7 +138,8 @@ export function saveTheCharacterController(level: number): Controller {
       g.lineWidth = STROKE_R * 2 + 3;
       g.beginPath();
       game.drawn.forEach((p, i) => {
-        i === 0 ? g.moveTo(p.x, p.y) : g.lineTo(p.x, p.y);
+        if (i === 0) g.moveTo(p.x, p.y);
+        else g.lineTo(p.x, p.y);
       });
       if (game.drawn.length === 1) g.lineTo(game.drawn[0].x + 0.1, game.drawn[0].y);
       g.stroke();

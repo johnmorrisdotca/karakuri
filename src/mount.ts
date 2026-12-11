@@ -221,7 +221,7 @@ export function mountKarakuri(host: HTMLElement, options: MountOptions): Karakur
   host.append(root);
   let theme = readTheme(root);
 
-  const fit = (): void => {
+  const fitBoard = (): void => {
     const ratio = controller.height / controller.width;
     stage.style.aspectRatio = `${controller.width} / ${controller.height}`;
     // Wide enough for the box, and no taller than most of the window, so that the whole board shows on a short screen.
@@ -457,12 +457,12 @@ export function mountKarakuri(host: HTMLElement, options: MountOptions): Karakur
     typeof ResizeObserver === "undefined"
       ? null
       : new ResizeObserver(() => {
-          fit();
+          fitBoard();
           draw();
         });
   observer?.observe(stage);
   const onWindow = (): void => {
-    fit();
+    fitBoard();
     draw();
   };
   window.addEventListener("resize", onWindow);
@@ -486,7 +486,7 @@ export function mountKarakuri(host: HTMLElement, options: MountOptions): Karakur
     card.hidden = true;
     live.textContent = "";
     labels();
-    fit();
+    fitBoard();
     draw();
     sync();
     announce();
@@ -540,7 +540,7 @@ export function mountKarakuri(host: HTMLElement, options: MountOptions): Karakur
     },
     redraw() {
       theme = readTheme(root);
-      fit();
+      fitBoard();
       draw();
     },
     destroy() {
@@ -559,7 +559,7 @@ export function mountKarakuri(host: HTMLElement, options: MountOptions): Karakur
   Object.defineProperty(host, "karakuri", { value: api, configurable: true });
   labels();
   keys.update();
-  fit();
+  fitBoard();
   draw();
   sync();
   announce();

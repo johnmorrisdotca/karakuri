@@ -28,6 +28,7 @@ const pages = (folder = join(site, "docs")) => (existsSync(folder) ? readdirSync
  *  another seed looks at other pages. DOCS_SITE_ALL=1 opens every page. The rest are read from the files in `structure`. */
 /** The header's Menu holds the language links: open it when the page has one (a page whose kazoku-ui parts are not built shows them in place). */
 const openMenu = async (page) => {
+  await page.waitForLoadState("domcontentloaded");
   const opener = page.locator("header kazoku-menu.fam-menu button.opener");
   if ((await opener.count()) > 0 && (await opener.getAttribute("aria-expanded")) !== "true") await opener.click();
 };

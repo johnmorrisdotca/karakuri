@@ -26,7 +26,7 @@ test("the shared builder covers game options and every host format in Japanese",
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await serve(page);
-  await page.goto("http://karakuri.test/builder.html?lang=ja");
+  await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage canvas")).toBeVisible();
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
   await expect(page.locator("#bld-copy")).toHaveText("コードをコピー");
@@ -39,7 +39,7 @@ test("the shared builder covers game options and every host format in Japanese",
 });
 test("a tube-sort level is solved using keyboard input through the native controller", async ({ page }) => {
   await serve(page);
-  await page.goto("http://karakuri.test/embed/?game=tube-sort&level=1&clock=manual&size=small");
+  await page.goto("/embed/?game=tube-sort&level=1&clock=manual&size=small");
   const board = page.locator("karakuri-board");
   const canvas = board.locator("canvas");
   await expect(canvas).toBeVisible();
@@ -58,7 +58,7 @@ test("a tube-sort level is solved using keyboard input through the native contro
 });
 test("keyboard drags start, move and cancel, with visible focus and spoken coordinates", async ({ page }) => {
   await serve(page);
-  await page.goto("http://karakuri.test/embed/?game=save-the-character&clock=manual&size=small");
+  await page.goto("/embed/?game=save-the-character&clock=manual&size=small");
   const canvas = page.locator("canvas");
   await expect(canvas).toBeVisible();
   await canvas.focus();
@@ -74,7 +74,7 @@ test("keyboard drags start, move and cancel, with visible focus and spoken coord
 });
 test("properties, host callbacks and layout/clock changes preserve controller progress", async ({ page }) => {
   await serve(page);
-  await page.goto("http://karakuri.test/embed/?game=tube-sort&clock=manual&size=small");
+  await page.goto("/embed/?game=tube-sort&clock=manual&size=small");
   const board = page.locator("karakuri-board");
   await expect(board.locator("canvas")).toBeVisible();
   const result = await board.evaluate(async (element) => {
@@ -85,7 +85,7 @@ test("properties, host callbacks and layout/clock changes preserve controller pr
     const centre = controller.snapshot().centres[0];
     controller.pointerUp(centre, 2);
     const before = controller.snapshot().picked;
-    element.options = { onChange: () => {} };
+    element.options = { onChange: () => undefined };
     element.theme = "dark";
     element.lang = "ja";
     element.controls = false;
@@ -113,7 +113,7 @@ test("properties, host callbacks and layout/clock changes preserve controller pr
 });
 test("status and change events cross a shadow root with JSON-safe native detail", async ({ page }) => {
   await serve(page);
-  await page.goto("http://karakuri.test/embed/");
+  await page.goto("/embed/");
   await expect(page.locator("canvas")).toBeVisible();
   const result = await page.evaluate(async () => {
     const host = document.createElement("div");
@@ -150,24 +150,26 @@ test("status and change events cross a shadow root with JSON-safe native detail"
     keyboard: 0,
   });
 });
-test("copied iframe forwards native detail, fits a phone and ignores malformed inputs", async ({ page }) => {
+test("copied iframe forwards native detail, fits a phone and ignores malformed inputs", async ({ page, baseURL }) => {
   await serve(page);
-  await page.goto("http://karakuri.test/builder.html?lang=en");
+  const article = new URL(baseURL);
+  article.hostname = "article.test";
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage canvas")).toBeVisible();
   await page.locator('#bld-formats [data-format="iframe"]').click();
   const code = (await page.locator("#bld-code").textContent())
-    .replaceAll("https://johnmorrisdotca.github.io/karakuri/", "http://karakuri.test/")
+    .replaceAll("https://johnmorrisdotca.github.io/karakuri/", `${baseURL}/`)
     .replace('loading="lazy"', "");
-  await page.route("http://article.test/", (route) =>
+  await page.route(article.href, (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<style>body{margin:0;width:320px}</style><script>window.messages=[];addEventListener('message',e=>messages.push(e.data));</script>${code}`,
     }),
   );
-  await page.goto("http://article.test/");
+  await page.goto(article.href);
   await expect(page.frameLocator("iframe").locator("canvas")).toBeVisible();
   await expect.poll(() => page.evaluate(() => globalThis.messages.some((m) => m.type === "karakuri-load"))).toBe(true);
-  const frame = page.frames().find((f) => f.url().includes("karakuri.test/embed/"));
+  const frame = page.frames().find((f) => f.url().startsWith(`${baseURL}/embed/`));
   expect(
     await frame.evaluate(
       () =>
@@ -176,9 +178,7 @@ test("copied iframe forwards native detail, fits a phone and ignores malformed i
         localStorage.length === 0,
     ),
   ).toBe(true);
-  await page.goto(
-    "http://karakuri.test/embed/?game=bad&level=999&clock=bad&keyboard-step=-1&width=Infinity&label=%3Cimg%3E",
-  );
+  await page.goto("/embed/?game=bad&level=999&clock=bad&keyboard-step=-1&width=Infinity&label=%3Cimg%3E");
   await expect(page.locator("canvas")).toBeVisible();
   await expect(page.locator("karakuri-board")).toHaveAttribute("game", "tube-sort");
   await expect(page.locator("karakuri-board")).toHaveAttribute("aria-label", "<img>");

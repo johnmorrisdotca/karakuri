@@ -178,7 +178,8 @@ export function stretchGrabberController(level: number): Controller {
     g.lineWidth = thick + 4;
     g.beginPath();
     game.trail.forEach((p, i) => {
-      i === 0 ? g.moveTo(p.x, p.y) : g.lineTo(p.x, p.y);
+      if (i === 0) g.moveTo(p.x, p.y);
+      else g.lineTo(p.x, p.y);
     });
     g.stroke();
     g.strokeStyle = body;
@@ -188,7 +189,8 @@ export function stretchGrabberController(level: number): Controller {
     g.lineWidth = Math.max(1, thick * 0.25);
     g.beginPath();
     game.trail.forEach((p, i) => {
-      i === 0 ? g.moveTo(p.x, p.y - thick * 0.22) : g.lineTo(p.x, p.y - thick * 0.22);
+      if (i === 0) g.moveTo(p.x, p.y - thick * 0.22);
+      else g.lineTo(p.x, p.y - thick * 0.22);
     });
     g.stroke();
     // The base: a round machine the arm comes out of.

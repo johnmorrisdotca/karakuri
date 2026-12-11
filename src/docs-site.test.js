@@ -27,7 +27,7 @@ const pkg = JSON.parse(read("package.json"));
 // every repository at once, with a new DOCS_SITE_VERSION and the new hashes here.
 const RECORDED = {
   version: "2026-11-03-guide-images",
-  "e2e/docs-site.demo.mjs": "b101ed523d43416beae7193f0e00fc99fed1e9be63e4b4cfb0b1cb81ae02aff6",
+  "e2e/docs-site.demo.mjs": "72e0e336845463024833319c4eddc8f0fa82f1b1b7f882cd08628670be09595e",
 };
 
 describe("the documentation site's shared files", () => {
@@ -36,13 +36,13 @@ describe("the documentation site's shared files", () => {
   });
 
   it("are wired in: the scripts, the dev dependencies, the Pages step and the ignored examples folder", () => {
-    expect(pkg.scripts["docs:site"]).toBe("pnpm build && kazoku-docs-site build");
+    expect(pkg.scripts["docs:site"]).toBe("pnpm site && kazoku-docs-site build");
     expect(pkg.scripts["docs:check"]).toBe("pnpm build && kazoku-docs-site check");
     expect(pkg.scripts.size).toBe("kazoku-docs-site size");
-    expect(pkg.scripts["test:demo"]).toMatch(/pnpm site && kazoku-docs-site build && playwright test/);
+    expect(pkg.scripts["test:demo"]).toBe("pnpm docs:site && playwright test");
     for (const name of ["pagefind", "marked", "esbuild"]) expect(pkg.devDependencies?.[name], name).toBeDefined();
     for (const name of ["pagefind", "marked", "esbuild"]) expect(pkg.dependencies?.[name], `${name} is for building the docs, never a dependency of the package`).toBeUndefined();
-    expect(read(".github/workflows/pages.yml")).toContain("      - run: pnpm site\n      - run: pnpm docs:site\n");
+    expect(read(".github/workflows/pages.yml")).toContain("      - run: pnpm docs:site\n");
     expect(read(".gitignore")).toMatch(/^\.docs-examples\/$/m);
   });
 });

@@ -20,7 +20,6 @@ const FILES = {
   "scripts/community/CODE_OF_CONDUCT.md": "34da1f56f004ce8f7f95d4449b64d2ecb5827dd9f0d4eea1da351a20713ebe70",
   "scripts/community/CONTRIBUTING.md": "2ba2a0ee6d5374413e42ed2fee92844e8d202cacc9fef9c5d4dfba79de13a24e",
   "CODE-STYLE.md": "28023371c89181b55cb4f65854584a3d866fd551be573c14d62f88a0d6419590",
-  "scripts/biome-family.json": "be7cb7689f23ee68fb11b678345cf4e0cb862ccc35f04b53d92293118f413c82",
   "scripts/check-size.mjs": "94e0b0ec2c8c335f03965fcee393610742c34b7cabcd1ddfc74c1bb8132581b5",
 };
 // Shared files only a package with a custom element has: both, or neither.
@@ -28,8 +27,7 @@ const ELEMENT_FILES = {
   "src/embed-attributes.ts": "4c9c9096d36b1b1c4fd1396b6395e9556d3c89b8e8f5bc14ff903a00b1aae95d",
   "src/embed-attributes.test.ts": "707c8a7d855897779d37c85436f5d3c216dc03aa502cc5ba48103586f73e70c7",
 };
-// The Pages workflow is one text in every package. A package that also builds a documentation site adds the steps that
-// build and check it, and those lines are left out before the text is compared.
+// The Pages workflow is one text in every package. In Karakuri, docs:site builds the demo along with its documentation.
 const PAGES_SHA256 = "f45c33dd0403551588b8b00882cfd0c1d953d2095e558ffab0f7451b8cdb6ef6";
 
 describe("the family template", () => {
@@ -90,13 +88,14 @@ describe("the files every package shares", () => {
 });
 
 describe("the code style", () => {
-  it("is checked by Biome with the family's settings, and `pnpm check` runs the format and lint check and the size check", () => {
-    expect(JSON.parse(read("biome.json")).extends).toEqual(["./scripts/biome-family.json"]);
-    expect(pkg.scripts.lint).toBe("biome check .");
-    expect(pkg.scripts.format).toBe("biome check --write .");
+  it("is checked by Biome with the family's published lint settings, and `pnpm check` runs the lint and size checks", () => {
+    expect(JSON.parse(read("biome.json")).extends).toEqual(["@johnmorrisdotca/kazoku-ui/biome.json"]);
+    expect(pkg.scripts.lint).toBe("biome lint .");
     expect(pkg.scripts["check:size"]).toBe("node scripts/check-size.mjs");
     expect(pkg.scripts.check).toMatch(/^pnpm lint && .*pnpm check:size$/);
-    for (const old of ["eslint", "prettier", "typescript-eslint", "@eslint/js"]) expect(pkg.devDependencies?.[old], old).toBeUndefined();
+    for (const old of ["eslint", "prettier", "typescript-eslint", "@eslint/js", "eslint-plugin-unicorn"]) {
+      expect(pkg.devDependencies?.[old], old).toBeUndefined();
+    }
   });
 });
 
@@ -114,7 +113,7 @@ describe("the workflows", () => {
   });
 
   it("pages.yml is the same text in every package, named Pages, apart from the steps that build and check a documentation site", () => {
-    const pages = read(".github/workflows/pages.yml").replace("\n      - run: pnpm docs:site\n", "\n").replace("\n      - run: node scripts/docs-compat.mjs\n", "\n");
+    const pages = read(".github/workflows/pages.yml").replace("\n      - run: pnpm docs:site\n", "\n      - run: pnpm site\n");
     expect(pages).toMatch(/^name: Pages$/m);
     expect(createHash("sha256").update(pages).digest("hex")).toBe(PAGES_SHA256);
   });

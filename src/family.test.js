@@ -27,8 +27,7 @@ const ELEMENT_FILES = {
   "src/embed-attributes.ts": "4c9c9096d36b1b1c4fd1396b6395e9556d3c89b8e8f5bc14ff903a00b1aae95d",
   "src/embed-attributes.test.ts": "707c8a7d855897779d37c85436f5d3c216dc03aa502cc5ba48103586f73e70c7",
 };
-// The Pages workflow is one text in every package. A package that also builds a documentation site adds the steps that
-// build and check it, and those lines are left out before the text is compared.
+// The Pages workflow is one text in every package. In Karakuri, docs:site builds the demo along with its documentation.
 const PAGES_SHA256 = "f45c33dd0403551588b8b00882cfd0c1d953d2095e558ffab0f7451b8cdb6ef6";
 
 describe("the family template", () => {
@@ -114,7 +113,7 @@ describe("the workflows", () => {
   });
 
   it("pages.yml is the same text in every package, named Pages, apart from the steps that build and check a documentation site", () => {
-    const pages = read(".github/workflows/pages.yml").replace("\n      - run: pnpm docs:site\n", "\n").replace("\n      - run: node scripts/docs-compat.mjs\n", "\n");
+    const pages = read(".github/workflows/pages.yml").replace("\n      - run: pnpm docs:site\n", "\n      - run: pnpm site\n");
     expect(pages).toMatch(/^name: Pages$/m);
     expect(createHash("sha256").update(pages).digest("hex")).toBe(PAGES_SHA256);
   });

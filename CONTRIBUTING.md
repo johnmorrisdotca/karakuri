@@ -92,8 +92,12 @@ Bug reports and ideas go in the [issues](https://github.com/johnmorrisdotca/kara
 
 ### Commands and rules
 
+This checkout uses Biome for linting with the published Kazoku UI config. Keep edits in the surrounding code style. Run `pnpm check` to check the packed package and enforce the Vitest coverage floor.
+
+このリポジトリでは公開された Kazoku UI の設定で Biome の静的検査を行います。周囲のコードと書式をそろえてください。`pnpm check` で配布パッケージと Vitest のカバレッジ下限を確認します。
+
 ```sh
-pnpm check          # lint, types and tests: every level of every game proved winnable, the physics held bit for bit
+pnpm check          # lint, typecheck, build, coverage, packaged imports and source size
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry
 pnpm test:demo      # build the demo and play every level of every game to a win in a real browser, at a phone's width and a desk's
 pnpm docs:make      # rewrite docs/strings-ja.md after changing a word

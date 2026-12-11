@@ -60,8 +60,8 @@ export function choiceStoryController(level: number): Controller {
     get animating(): boolean {
       return true;
     },
-    pointerDown() {},
-    pointerMove() {},
+    pointerDown: () => undefined,
+    pointerMove: () => undefined,
     pointerUp(p) {
       if (phase !== "ask") return;
       const tool = cardAt(p);
@@ -77,7 +77,7 @@ export function choiceStoryController(level: number): Controller {
         t = 0;
       }
     },
-    pointerCancel() {},
+    pointerCancel: () => undefined,
     tick() {
       clock += 1;
       t += 1;

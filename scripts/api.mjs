@@ -25,7 +25,7 @@ const clip = (text, most = 420) => {
 /** Every entry point with its exports: [{ entry, name, exports: [{ name, kind, signature, doc }] }]. */
 export function apiOf() {
   const entries = Object.entries(pkg.exports).filter(([key, entry]) => !key.includes("*") && typeof entry === "object" && String(entry.default).startsWith("./dist/")).map(([key, entry]) => ({ key, name: key === "." ? pkg.name : `${pkg.name}/${key.slice(2)}`, file: ["ts", "tsx"].map((ext) => sourceOf(entry).replace(/\.ts$/, `.${ext}`)).find((file) => ts.sys.fileExists(file)) }));
-  const config = ts.getParsedCommandLineOfConfigFile(join(root, "tsconfig.json"), {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} });
+  const config = ts.getParsedCommandLineOfConfigFile(join(root, "tsconfig.json"), {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => undefined });
   const program = ts.createProgram(entries.map((entry) => entry.file), { ...config.options, noEmit: true });
   const checker = program.getTypeChecker();
   return entries.map(({ key, name, file }) => {
@@ -40,7 +40,7 @@ export function apiOf() {
         kind = "function";
         const type = checker.getTypeOfSymbolAtLocation(target, declaration);
         signature = type.getCallSignatures().map((call) => `${symbol.name}${checker.signatureToString(call, declaration, ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.WriteArrowStyleSignature).replace(/ => /, ": ")}`).join("\n");
-        signature = signature.replace(/^(\w+)(<[^(]*>)?\((.*)\): /s, (whole, fn, generics, args) => `${fn}${generics ?? ""}(${args}): `);
+        signature = signature.replace(/^(\w+)(<[^(]*>)?\((.*)\): /s, (_whole, fn, generics, args) => `${fn}${generics ?? ""}(${args}): `);
       } else if (target.flags & (ts.SymbolFlags.TypeAlias | ts.SymbolFlags.Interface)) {
         kind = "type";
         signature = clip(declaration.getText().replace(/^export /, ""));
@@ -63,30 +63,30 @@ export function apiOf() {
   });
 }
 
-const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const escapeHtml = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** A doc comment as HTML: paragraphs, and `code` in backticks. Nothing else is read as markup. */
 const prose = (doc) =>
   doc
-    .replace(/```\w*\n([\s\S]*?)```/g, (whole, code) => `\u0000${Buffer.from(code).toString("base64")}\u0000`)
+    .replace(/```\w*\n([\s\S]*?)```/g, (_whole, code) => `\u0000${Buffer.from(code).toString("base64")}\u0000`)
     .split(/\n\s*\n/)
-    .map((paragraph) => (paragraph.startsWith("\u0000") ? `<pre>${escape(Buffer.from(paragraph.replaceAll("\u0000", ""), "base64").toString()).trimEnd()}</pre>` : `<p>${escape(paragraph.replace(/\n/g, " ")).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`))
+    .map((paragraph) => (paragraph.startsWith("\u0000") ? `<pre>${escapeHtml(Buffer.from(paragraph.replaceAll("\u0000", ""), "base64").toString()).trimEnd()}</pre>` : `<p>${escapeHtml(paragraph.replace(/\n/g, " ")).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`))
     .join("\n");
 const anchor = (entry, name) => `${entry === "." ? "main" : entry.slice(2)}-${name}`;
 
 /** The reference as one page, between the family's header and footer. `frame` wraps the body in the page. */
 export function apiBody(api = apiOf()) {
   const total = api.reduce((sum, entry) => sum + entry.exports.length, 0);
-  const contents = api.map((entry) => `<li><a href="#${anchor(entry.entry, "")}"><code>${escape(entry.name)}</code></a> <span class="fam-muted">${entry.exports.length}</span></li>`).join("\n");
+  const contents = api.map((entry) => `<li><a href="#${anchor(entry.entry, "")}"><code>${escapeHtml(entry.name)}</code></a> <span class="fam-muted">${entry.exports.length}</span></li>`).join("\n");
   const sections = api
     .map(
       (entry) => `<section class="api-entry" id="${anchor(entry.entry, "")}">
-        <h2><code>${escape(entry.name)}</code></h2>
-        <p class="api-names">${entry.exports.map((one) => `<a href="#${anchor(entry.entry, one.name)}">${escape(one.name)}</a>`).join(" ")}</p>
+        <h2><code>${escapeHtml(entry.name)}</code></h2>
+        <p class="api-names">${entry.exports.map((one) => `<a href="#${anchor(entry.entry, one.name)}">${escapeHtml(one.name)}</a>`).join(" ")}</p>
         ${entry.exports
           .map(
             (one) => `<article id="${anchor(entry.entry, one.name)}" data-kind="${one.kind}">
-          <h3><span class="fam-badge">${one.kind}</span> ${escape(one.name)}</h3>
-          <pre>${escape(one.signature)}</pre>
+          <h3><span class="fam-badge">${one.kind}</span> ${escapeHtml(one.name)}</h3>
+          <pre>${escapeHtml(one.signature)}</pre>
           ${one.doc === "" ? "" : prose(one.doc)}
         </article>`,
           )

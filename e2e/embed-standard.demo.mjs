@@ -85,7 +85,7 @@ test("properties, host callbacks and layout/clock changes preserve controller pr
     const centre = controller.snapshot().centres[0];
     controller.pointerUp(centre, 2);
     const before = controller.snapshot().picked;
-    element.options = { onChange: () => {} };
+    element.options = { onChange: () => undefined };
     element.theme = "dark";
     element.lang = "ja";
     element.controls = false;

@@ -73,8 +73,8 @@ export function nutsAndBoltsController(level: number): Controller {
     get animating(): boolean {
       return busy() || (state.status !== "playing" && ended < 60);
     },
-    pointerDown() {},
-    pointerMove() {},
+    pointerDown: () => undefined,
+    pointerMove: () => undefined,
     pointerUp(p) {
       if (state.status !== "playing") return;
       let best: ScrewRef | null = null;
@@ -105,7 +105,7 @@ export function nutsAndBoltsController(level: number): Controller {
         flights.push({ from, slot: next.held.length - 1, colour, t: 0 });
       }
     },
-    pointerCancel() {},
+    pointerCancel: () => undefined,
     tick() {
       for (const f of flights) f.t += 1;
       flights = flights.filter((f) => f.t < FLIGHT_TICKS);
@@ -177,7 +177,8 @@ export function nutsAndBoltsController(level: number): Controller {
     g.lineJoin = "round";
     g.beginPath();
     plate.polygon.forEach((v, i) => {
-      i === 0 ? g.moveTo(v.x + 3, v.y + 5) : g.lineTo(v.x + 3, v.y + 5);
+      if (i === 0) g.moveTo(v.x + 3, v.y + 5);
+      else g.lineTo(v.x + 3, v.y + 5);
     });
     g.closePath();
     g.lineWidth = 6;
@@ -188,7 +189,8 @@ export function nutsAndBoltsController(level: number): Controller {
     // The plate: a dark rim, then the face, rounded at the corners.
     g.beginPath();
     plate.polygon.forEach((v, i) => {
-      i === 0 ? g.moveTo(v.x, v.y) : g.lineTo(v.x, v.y);
+      if (i === 0) g.moveTo(v.x, v.y);
+      else g.lineTo(v.x, v.y);
     });
     g.closePath();
     g.lineWidth = 6;

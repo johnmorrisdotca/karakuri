@@ -19,7 +19,10 @@
   "linter": {
     "rules": {
       "complexity": { "noImportantStyles": "off" },
-      "correctness": { "noUnusedImports": "error" },
+      "correctness": {
+        "noUnusedFunctionParameters": { "level": "error", "options": { "ignoreRestSiblings": false } },
+        "noUnusedImports": "error"
+      },
       "nursery": {
         "noFloatingPromises": "error",
         "noMisusedPromises": "error",

@@ -538,7 +538,7 @@ The colours are custom properties on `.karakuri`, so a page changes any of them 
 | `--kk-board` | the floor of the play area | `#f6f1e6` | `#263029` |
 | `--kk-deep` | grooves, shadows and the frame | `#e4dcc9` | `#1a211c` |
 | `--kk-ink` | outlines and text | `#2b2a28` | `#f1ecdf` |
-| `--kk-muted` | quiet marks | `#8a8473` | `#9aa393` |
+| `--kk-muted` | quiet marks | `#6f695a` | `#9aa393` |
 | `--kk-accent` | the line you draw, the arm, and buttons | `#2f6f55` | `#6fcf97` |
 | `--kk-good` | what is safe | `#2f8f5b` | `#6fcf97` |
 | `--kk-bad` | what is dangerous | `#c2453a` | `#ef7a6e` |
@@ -690,6 +690,10 @@ Run `pnpm check` for Biome lint, strict TypeScript, the build, Vitest with a V8 
 
 `pnpm check` で Biome、TypeScript の厳密な型検査、ビルド、Vitest のカバレッジ、配布パッケージ、ソースのサイズを確認します。カバレッジの下限は引き上げる場合だけ変更できます。レポートは `coverage/index.html` に出力されます。
 
+Playwright runs the browser tests in Chromium and WebKit. It checks the main pages with axe and compares screenshots in the Linux Chromium image used by CI.
+
+Playwright は Chromium と WebKit でブラウザー試験を実行します。主なページは axe で検査し、スクリーンショットは CI と同じ Linux の Chromium で比較します。
+
 ```sh
 pnpm install
 pnpm check
@@ -697,11 +701,15 @@ pnpm test:coverage  # run Vitest with the coverage floor
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry
 pnpm docs:check       # typecheck and run API and guide examples
 pnpm docs:site        # build the docs and local search index
-pnpm test:demo      # build the demo and play every level of every game in a real browser, at a phone's width and a desk's
+pnpm test:demo      # play the browser tests, run axe and compare screenshots
 pnpm test:readme    # run every example in this README against the built package
 pnpm screenshots:readme  # take the README's pictures from the built demo, in light and dark
 pnpm docs:make      # rewrite docs/strings-ja.md after changing a word
 ```
+
+To refresh screenshots after an intentional change, run `pnpm test:demo e2e/main-views.demo.mjs --update-snapshots=changed` in the Playwright image named in the CI workflow. Worktrees can set `KARAKURI_BROWSER_PORT` to their assigned port. Playwright serves the demo through routes.
+
+意図した変更の後でスクリーンショットを更新するには、CI と同じ Playwright イメージで上のコマンドに `e2e/main-views.demo.mjs --update-snapshots=changed` を付けて実行します。ワークツリーでは割り当てられたポートを `KARAKURI_BROWSER_PORT` に指定できます。
 
 ## Contributing
 

@@ -26,6 +26,12 @@ main {
 .family-bld-group {
   margin: 12px 0;
 }
+#bld-makers {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
 .family-bld-options {
   display: grid;
   gap: 16px;

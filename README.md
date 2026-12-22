@@ -642,7 +642,7 @@ Ideas, bug reports and pull requests are welcome in the [issues](https://github.
 
 Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.4.0, adds tags to every game and level, and a search by name or kind.
 
-すべてのリリースの変更点は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.3.1 では、ゲーム画面のフランス語のラベルの後にコロンを付けました。
+すべてのリリースの変更点は [CHANGELOG.md](./CHANGELOG.md) にまとめています。最新の 0.4.0 では、すべてのゲームとレベルにタグを付け、名前や種類で検索できるようにしました。
 
 ## Licence / ライセンス
 

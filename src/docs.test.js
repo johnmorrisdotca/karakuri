@@ -4,6 +4,7 @@ import { FAMILY, familyRepo } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { describe, expect, it } from "vitest";
 
 import { wordsDocument } from "../scripts/docs.mjs";
+import { englishHeading } from "../scripts/readme-lint.mjs";
 import { KARAKURI_GAME_IDS, KARAKURI_GAMES } from "./games.ts";
 import { GRID_ESCAPE_LEVELS } from "./grid-escape.levels.ts";
 import { movesAllowed } from "./grid-escape.ts";
@@ -19,8 +20,8 @@ const readme = readFileSync("README.md", "utf8");
 
 /** A README section's text, from its heading to the next heading of the same level. */
 const section = (heading) => {
-  const from = readme.indexOf(`\n## ${heading}\n`);
-  if (from < 0) throw new Error(`no “## ${heading}” in the README`);
+  const from = [...readme.matchAll(/\n## (.+)/g)].find((match) => englishHeading(match[1]) === heading)?.index;
+  if (from === undefined) throw new Error(`no “## ${heading}” in the README`);
   const next = readme.indexOf("\n## ", from + 5);
   return readme.slice(from, next < 0 ? undefined : next);
 };

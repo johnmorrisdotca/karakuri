@@ -6,7 +6,7 @@
 Draw a shield, pull the pins, unscrew the plates, stretch an arm round pegs, slide the blocks, cut the ropes, pour the tubes and choose the tool: each game played by finger or mouse in any page, each with five levels (four for the story) that step up, a clear win and a clear loss, and a restart. The four physics games share one small deterministic physics core that gives the same frames in every browser. The rules of every game are pure functions on plain data, and every level is proved by the tests. In English, Japanese and French. No dependencies.</p>
 
 <p align="center"><strong>JavaScript と TypeScript で使える8つの小さなパズルゲームです。</strong><br>
-線で盾を描く、ピンを抜く、ネジを外して板を落とす、杭をよけてアームを伸ばす、ブロックを滑らせる、ロープを切る、チューブの中身を注ぐ、道具を選ぶ。どのゲームも、好きなページで指やマウスを使って遊べます。どのゲームもレベルが進むにつれて難しくなり、クリアと失敗がはっきりしていて、やり直せます。レベルは各5つで、えらんでストーリーには4つあります。物理を使う4つのゲームは、どのブラウザーでも同じフレームを再現できる小さな物理エンジンを共有しています。どのゲームもルールは素のデータを扱う純粋関数で、すべてのレベルはテストで実証済みです。英語、日本語、フランス語に対応しています。依存関係はありません。</p>
+線で盾を描く、ピンを抜く、ネジを外して板を落とす、杭をよけてアームを伸ばす、ブロックを滑らせる、ロープを切る、チューブの中身を注ぐ、道具を選ぶ。どのゲームも、好きなページで指やマウスを使って遊べます。どのゲームもレベルが進むにつれて難しくなり、クリアと失敗がはっきりしていて、やり直せます。レベルは5つずつで、えらんでストーリーだけは4つです。物理を使う4つのゲームは、どのブラウザーでも同じフレームを再現できる小さな物理エンジンを共有しています。どのゲームもルールは素のデータを扱う純粋関数で、すべてのレベルをテストで確かめています。英語、日本語、フランス語に対応しています。依存関係はありません。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/karakuri/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/karakuri/actions/workflows/ci.yml/badge.svg"></a>
@@ -28,7 +28,7 @@ Draw a shield, pull the pins, unscrew the plates, stretch an arm round pegs, sli
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/karakuri/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English: the page header with the language chooser, the API reference link, five cloth patches and the Help switch, the choice of the eight games (Pin Rescue chosen) and the five levels (2 chosen), the line of rules, and Pin Rescue on green felt, level 2 of 5 with 2 of 3 pins left: a stone shaft with orange lava on a shelf, blue water running down onto a second shelf, and the smiling hero on it" width="600">
 </picture>
 <br><em>The demo on a desk: Pin Rescue, level 2, one pin pulled.</em>
-<br><em>パソコンでのデモです。ピンを抜けのレベル2で、ピンを1本抜いたところです。</em>
+<br><em>パソコンでのデモです。「ピンを抜け」のレベル2で、ピンを1本抜いたところです。</em>
 </td>
 <td align="center" valign="top">
 <picture>
@@ -89,7 +89,7 @@ const { solution } = tubeSort.solveTubes(TUBE_SORT_LEVELS[1].tubes);   // a way 
   particle liquid that give the same frames everywhere, held by tests that compare whole simulations bit for bit between Node, Chromium and WebKit.
   **ブラウザーやサーバーで、再現できる小さな2D物理エンジンを使いたい方に。** 円やカプセル形の剛体、つながったロープ、粒子で表す液体は、どこでも同じフレームを再現します。シミュレーション全体がNode、Chromium、WebKit で1ビットずつ一致することをテストで確かめています。
 - **Teachers and parents**: nothing is timed against you except where the game says, the words are plain, nothing worse than a splash ever happens, and a loss always offers another try.
-  **先生や保護者の方に。** ゲームに明記されている場合を除き、時間に追われることはありません。言葉はやさしく、水しぶきよりひどいことは起きません。失敗しても必ずやり直せます。
+  **先生や保護者の方に。** ゲームに明記されている場合を除き、時間に追われることはありません。言葉はやさしく、怖いことといえば水しぶきが上がるくらいです。失敗しても必ずやり直せます。
 
 ## Features / 特長
 
@@ -501,7 +501,7 @@ Sound, more levels for each game and more sharing tools are next. Nothing here i
 
 The native rule namespaces, physics, controllers and player are explained in the [architecture guide](docs/guides/architecture.md), which preserves the complete original source tree.
 
-[設計ガイド](docs/guides/architecture.md)では、標準のルールの名前空間、物理エンジン、コントローラー、プレイヤーを説明しています。元のソースツリーもすべて載せています。
+[設計ガイド](docs/guides/architecture.md)では、ルールの名前空間、物理エンジン、コントローラー、プレイヤーを説明しています。ソースツリー全体も載せています。
 
 ## The name / 名前の由来
 
@@ -514,7 +514,7 @@ Karakuri（からくり）は、秘密箱の仕掛けや、ぜんまい仕掛け
 These are the kind of small games that fill phones: draw a line, pull a pin, sort some colours, slide blocks out of the way. Their rules are common property and every one here is written in our own words; every picture is drawn in code and every word is the package's own.
 The names are plain on purpose, and the games are not copies of any one product: Rope Cut, for one, is a game of its own with a lantern, hooks and a pit.
 
-線を描く、ピンを抜く、色を仕分ける、ブロックを滑らせて道をあける。どれもスマートフォンでよく見かける小さなゲームです。ルールは誰でも使えるもので、ここではどれも独自の言葉で書いています。絵はすべてコードで描き、文言もすべてこのパッケージ独自のものです。ゲーム名はあえて簡素にしています。どのゲームも特定の製品を写したものではありません。たとえばロープをきれは、ランタンとフックと穴が出てくる独自のゲームです。
+線を描く、ピンを抜く、色を仕分ける、ブロックを滑らせて道をあける。どれもスマートフォンでよく見かける小さなゲームです。ルールは誰でも使えるもので、ここではどれも独自の言葉で書いています。絵はすべてコードで描き、文言もすべてこのパッケージ独自のものです。ゲーム名はあえて簡素にしています。どのゲームも特定の製品を写したものではありません。たとえば「ロープをきれ」は、ランタンとフックと穴が出てくる独自のゲームです。
 
 ### Used by / 利用例
 
@@ -613,7 +613,7 @@ Run `pnpm check` for Biome lint, strict TypeScript, the build, Vitest with a V8 
 
 Playwright runs the browser tests in Chromium and WebKit. It checks the main pages with axe and compares screenshots in the Linux Chromium image used by CI.
 
-Playwright は Chromium と WebKit でブラウザー試験を実行します。主なページは axe で検査し、スクリーンショットは CI と同じ Linux の Chromium で比較します。
+Playwright は Chromium と WebKit でブラウザーテストを実行します。主なページは axe で検査し、スクリーンショットは CI と同じ Linux の Chromium で比較します。
 
 ```sh
 pnpm install
@@ -630,7 +630,7 @@ pnpm docs:make      # rewrite docs/strings-ja.md after changing a word
 
 To refresh screenshots after an intentional change, run `pnpm test:demo e2e/main-views.demo.mjs --update-snapshots=changed` in the Playwright image named in the CI workflow. Worktrees can set `KARAKURI_BROWSER_PORT` to their assigned port. Playwright serves the demo through routes.
 
-意図した変更の後でスクリーンショットを更新するには、CI と同じ Playwright イメージで上のコマンドに `e2e/main-views.demo.mjs --update-snapshots=changed` を付けて実行します。ワークツリーでは割り当てられたポートを `KARAKURI_BROWSER_PORT` に指定できます。ブラウザー試験では、ルートを通じてデモを配信します。
+意図した変更の後でスクリーンショットを更新するには、CI のワークフローで指定している Playwright イメージで、`pnpm test:demo e2e/main-views.demo.mjs --update-snapshots=changed` を実行します。ワークツリーでは割り当てられたポートを `KARAKURI_BROWSER_PORT` に指定できます。Playwright はルート機能を使ってデモを配信します。
 
 ## Contributing / コントリビューション
 
@@ -648,4 +648,4 @@ Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest releas
 
 [MIT](./LICENSE) © John Morris. The code, the pictures drawn in it and the words are all the package's own; nothing is copied from another game.
 
-ライセンスは [MIT](./LICENSE) です。著作権は上の表記のとおりです。コード、コードで描いた絵、文言はすべてこのパッケージ独自のもので、ほかのゲームから写したものはありません。
+ライセンスは [MIT](./LICENSE) です（© John Morris）。コード、コードで描いた絵、文言はすべてこのパッケージ独自のもので、ほかのゲームから写したものはありません。

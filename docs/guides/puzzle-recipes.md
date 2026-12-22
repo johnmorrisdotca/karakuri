@@ -104,7 +104,7 @@ won after stage 3 with 1 slip
 
 `createController` gives a game with no page: the pointer, a fixed step and a snapshot of plain data. This plays Tube Sort level 2 the way a person does, by tapping a tube and then another, and the status ends `won`.
 
-`createController` でページなしでゲームを操作できます。ポインター操作、一定の時間刻み、素のデータのスナップショットが使えます。この例では、人が遊ぶのと同じように、チューブを1本ずつタップしてチューブ仕分けのレベル2を進めます。最後に状態が `won` になります。
+`createController` を使うと、ページなしでゲームを操作できます。ポインター操作、一定の時間刻み、素のデータのスナップショットが使えます。この例では、人が遊ぶのと同じように、チューブを1本ずつタップしてチューブ仕分けのレベル2を進めます。最後に状態が `won` になります。
 
 ```ts
 import { tubeSort } from "@johnmorrisdotca/karakuri";

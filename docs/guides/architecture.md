@@ -15,6 +15,8 @@ src/
 ├── draw.ts
 ├── element-define.ts
 ├── element.ts
+├── game-search.ts
+├── game-tags.ts
 ├── games.ts
 ├── grid-escape-view.ts
 ├── grid-escape.levels.ts
@@ -51,6 +53,7 @@ src/
 ├── strings.ts
 ├── strings-fr.data.ts
 ├── style.ts
+├── tags.ts
 ├── theme.ts
 ├── tube-sort-view.ts
 ├── tube-sort.levels.ts

@@ -1,6 +1,7 @@
 import { STORIES } from "./choice-story.ts";
 import { choiceStoryController } from "./choice-story-view.ts";
 import type { Controller, GameInfo } from "./controller.ts";
+import { GAME_TAGS } from "./game-tags.ts";
 import { GRID_ESCAPE_LEVELS } from "./grid-escape.levels.ts";
 import { gridEscapeController } from "./grid-escape-view.ts";
 import { NUTS_AND_BOLTS_LEVELS } from "./nuts-and-bolts.levels.ts";
@@ -13,6 +14,7 @@ import { SAVE_THE_CHARACTER_LEVELS } from "./save-the-character.levels.ts";
 import { saveTheCharacterController } from "./save-the-character-view.ts";
 import { STRETCH_GRABBER_LEVELS } from "./stretch-grabber.levels.ts";
 import { stretchGrabberController } from "./stretch-grabber-view.ts";
+import type { KarakuriTagId } from "./tags.ts";
 import { TUBE_SORT_LEVELS } from "./tube-sort.levels.ts";
 import { tubeSortController } from "./tube-sort-view.ts";
 
@@ -50,7 +52,7 @@ export type KarakuriGame = (typeof KARAKURI_GAME_IDS)[number];
 
 /**
  * THE GAMES of the package, by id. Each is a `GameInfo`: how many levels it has, how it is played (`drag` or `tap`), whether it
- * runs physics, and how to make a controller for a level.
+ * runs physics, how to make a controller for a level, and its tag ids, including parents.
  *
  * @example
  * ```ts
@@ -59,13 +61,17 @@ export type KarakuriGame = (typeof KARAKURI_GAME_IDS)[number];
  * console.log(Object.keys(KARAKURI_GAMES));
  * ```
  */
-export const KARAKURI_GAMES: Record<KarakuriGame, GameInfo> = {
+export const KARAKURI_GAMES: Record<
+  KarakuriGame,
+  GameInfo & { id: KarakuriGame; readonly tags: readonly KarakuriTagId[] }
+> = {
   "save-the-character": {
     id: "save-the-character",
     levels: SAVE_THE_CHARACTER_LEVELS.length,
     gesture: "drag",
     physics: true,
     create: saveTheCharacterController,
+    tags: GAME_TAGS["save-the-character"],
   },
   "pin-rescue": {
     id: "pin-rescue",
@@ -73,6 +79,7 @@ export const KARAKURI_GAMES: Record<KarakuriGame, GameInfo> = {
     gesture: "tap",
     physics: true,
     create: pinRescueController,
+    tags: GAME_TAGS["pin-rescue"],
   },
   "nuts-and-bolts": {
     id: "nuts-and-bolts",
@@ -80,6 +87,7 @@ export const KARAKURI_GAMES: Record<KarakuriGame, GameInfo> = {
     gesture: "tap",
     physics: false,
     create: nutsAndBoltsController,
+    tags: GAME_TAGS["nuts-and-bolts"],
   },
   "stretch-grabber": {
     id: "stretch-grabber",
@@ -87,6 +95,7 @@ export const KARAKURI_GAMES: Record<KarakuriGame, GameInfo> = {
     gesture: "drag",
     physics: false,
     create: stretchGrabberController,
+    tags: GAME_TAGS["stretch-grabber"],
   },
   "grid-escape": {
     id: "grid-escape",
@@ -94,6 +103,7 @@ export const KARAKURI_GAMES: Record<KarakuriGame, GameInfo> = {
     gesture: "drag",
     physics: false,
     create: gridEscapeController,
+    tags: GAME_TAGS["grid-escape"],
   },
   "rope-cut": {
     id: "rope-cut",
@@ -101,6 +111,7 @@ export const KARAKURI_GAMES: Record<KarakuriGame, GameInfo> = {
     gesture: "drag",
     physics: true,
     create: ropeCutController,
+    tags: GAME_TAGS["rope-cut"],
   },
   "tube-sort": {
     id: "tube-sort",
@@ -108,6 +119,7 @@ export const KARAKURI_GAMES: Record<KarakuriGame, GameInfo> = {
     gesture: "tap",
     physics: false,
     create: tubeSortController,
+    tags: GAME_TAGS["tube-sort"],
   },
   "choice-story": {
     id: "choice-story",
@@ -115,6 +127,7 @@ export const KARAKURI_GAMES: Record<KarakuriGame, GameInfo> = {
     gesture: "tap",
     physics: false,
     create: choiceStoryController,
+    tags: GAME_TAGS["choice-story"],
   },
 };
 

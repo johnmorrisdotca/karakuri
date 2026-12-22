@@ -4,6 +4,16 @@ All notable changes to this package are written here, newest first, in the form 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-22
+
+### Added
+
+- Game and level tags in English, Japanese and French, with game search by name or kind and tag counts in `/play`.
+
+### Documentation
+
+- The README is in English and Japanese, and the embedding, accessibility and puzzle recipe notes are in guides of their own.
+
 ## [0.3.1] - 2026-12-06
 
 ### Fixed

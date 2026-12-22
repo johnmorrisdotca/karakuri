@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/karakuri",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Karakuri からくり — Physics and hyper-casual puzzle games: eight puzzle games, native rules and solvers, deterministic 2D physics, level lists and pointer/keyboard play in English and Japanese. Zero dependencies.",
   "keywords": [
     "browser",
@@ -22,7 +22,27 @@
     "tube-sort",
     "typescript",
     "web-component",
-    "zero-dependencies"
+    "zero-dependencies",
+    "brain-teaser",
+    "puzzle-solver",
+    "2d-physics",
+    "deterministic",
+    "rope-cut",
+    "pin-rescue",
+    "nuts-and-bolts",
+    "color-sort",
+    "react",
+    "vue",
+    "svelte",
+    "angular",
+    "embed",
+    "japanese",
+    "french",
+    "karakuri",
+    "パズル",
+    "パズルゲーム",
+    "物理演算",
+    "脳トレ"
   ],
   "homepage": "https://johnmorrisdotca.github.io/karakuri/",
   "repository": {

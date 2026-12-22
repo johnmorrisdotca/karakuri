@@ -51,6 +51,7 @@ export const FR: Record<string, string> = {
   gridWonBest: "La clé est sortie en {used} coups : le minimum possible!",
   gridLost:
     "Plus de coups : les {limit} sont utilisés. Réessayez, et faites d'abord glisser les blocs qui bloquent la clé.",
+  noGames: "Aucun jeu ne correspond à cette recherche.",
   game_save_the_character: "Sauvez le personnage",
   game_pin_rescue: "Sauvetage par goupilles",
   game_nuts_and_bolts: "Écrous et boulons",

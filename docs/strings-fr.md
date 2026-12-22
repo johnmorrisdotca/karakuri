@@ -1,6 +1,6 @@
 # Karakuri's words, in English and French
 
-Made from `src/strings.ts` (and the stories' words in `src/storyWords.ts`) by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.
+Made from `src/strings.ts`, `src/story-words.ts` and `src/tags.ts` by `pnpm docs:make`; a test fails if the lists differ from the source.
 
 **The French has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown.
@@ -53,6 +53,7 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `gridWon` | The key is out, in {used} moves. The fewest possible is {fewest}. | La clé est sortie, en {used} coups. Le minimum possible est {fewest}. |
 | `gridWonBest` | The key is out in {used} moves: the fewest possible! | La clé est sortie en {used} coups : le minimum possible! |
 | `gridLost` | Out of moves: all {limit} are used. Try again, and slide the blocks that are in the key's way first. | Plus de coups : les {limit} sont utilisés. Réessayez, et faites d'abord glisser les blocs qui bloquent la clé. |
+| `noGames` | No games match this search. | Aucun jeu ne correspond à cette recherche. |
 | `game_save_the_character` | Save the Character | Sauvez le personnage |
 | `game_pin_rescue` | Pin Rescue | Sauvetage par goupilles |
 | `game_nuts_and_bolts` | Nuts and Bolts | Écrous et boulons |
@@ -134,3 +135,30 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `s43_prompt` | The treasure chest is locked. | Le coffre au trésor est verrouillé. |
 | `s43_right` | Click! The key opens the chest. Shiny treasure! | Clic! La clé ouvre le coffre. Un trésor qui brille! |
 | `s43_wrong` | Clink! A spoon cannot open a lock. | Cling! Une cuillère ne peut pas ouvrir une serrure. |
+
+## Game tags
+
+| Tag | English | French |
+| --- | --- | --- |
+| `physics` | Physics | Casse-tête de physique |
+| `physics` search words | physics puzzles | jeux de physique, puzzles physiques |
+| `line-drawing` | Line drawing | Tracé de lignes |
+| `line-drawing` search words | draw a line | dessin de lignes, tracer un trait |
+| `rescue` | Rescue | Sauvetage |
+| `rescue` search words | save the hero | sauver le personnage |
+| `pin-pulling` | Pin pulling | Retrait de goupilles |
+| `pin-pulling` search words | pull pins | tirer les goupilles |
+| `screw-removal` | Screw removal | Dévissage |
+| `screw-removal` search words | unscrew | dévisser, retirer les vis |
+| `arm-control` | Arm control | Commande du bras |
+| `arm-control` search words | stretch an arm | diriger le bras |
+| `sliding-block` | Sliding block | Blocs coulissants |
+| `sliding-block` search words | sliding blocks | casse-tête à blocs coulissants |
+| `rope-cutting` | Rope cutting | Coupe de cordes |
+| `rope-cutting` search words | cut ropes | couper des cordes |
+| `colour-sorting` | Colour sorting | Tri des couleurs |
+| `colour-sorting` search words | sort by colour, color sorting | trier par couleur |
+| `tool-choice` | Tool choice | Choix d’outils |
+| `tool-choice` search words | choose a tool | choisir un outil |
+| `story` | Story | Histoire |
+| `story` search words | stories | récit, histoires |

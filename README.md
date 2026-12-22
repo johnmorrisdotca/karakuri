@@ -295,23 +295,6 @@ export default { plugins: [vue({ template: { compilerOptions: { isCustomElement:
 <p>{status}</p>
 ```
 
-#### Angular
-
-```ts no-check
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
-import "@johnmorrisdotca/karakuri/element/define";
-
-@Component({
-  selector: "app-level",
-  standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<karakuri-board game="rope-cut" level="2" (karakuri-status)="seen($event)"></karakuri-board>`,
-})
-export class LevelComponent {
-  seen(event: Event) { console.log((event as CustomEvent).detail.status); }
-}
-```
-
 ## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print.
@@ -437,16 +420,23 @@ Every export of every entry point is in the [API reference](https://johnmorrisdo
 | `@johnmorrisdotca/karakuri/element` | The `<karakuri-board>` class alone<br>`<karakuri-board>` のクラスだけを提供します。 |
 | `@johnmorrisdotca/karakuri/element/define` | Defines `<karakuri-board>` by being imported<br>インポートすると `<karakuri-board>` を定義します。 |
 
-### The calls to learn first / 最初に覚える関数
+## Guides / ガイド
 
-| Call / 呼び出し | What it does / できること |
+| Guide / ガイド | Covers / 内容 |
 | --- | --- |
-| `mountKarakuri(host, options)` | A game on a page, with a handle: `restart`, `setLevel`, `advance`, `destroy`<br>ページにゲームを置き、`restart`、`setLevel`、`advance`、`destroy` が使えるハンドルを返します。 |
-| `createController(game, level)` | A game without a page: pointer, `tick`, `draw`, `snapshot`<br>ページなしで使えるゲームです。ポインター操作と `tick`、`draw`、`snapshot` が使えます。 |
-| `tubeSort.solveTubes(tubes)` and `gridEscape.solveGrid(puzzle)` | A way to win by search, and the fewest moves proved<br>探索でクリアする手順を見つけ、最短手数を証明します。 |
-| `pinRescue.playPulls(level, order)` | Pull pins in an order and run until things are still<br>指定した順にピンを抜き、動きが止まるまでシミュレーションを進めます。 |
-| `choiceStory.newStory(n)` and `choose(state, tool)` | A story, and a tool chosen<br>物語を作り、道具を選びます。 |
-| `createWorld`, `addBody`, `stepWorld` (`/physics`) | The physics core<br>物理エンジンを操作します。 |
+| [Getting started](docs/guides/getting-started.md) · [日本語](docs/guides/ja/getting-started.md) | Try the rule functions and play without a page.<br>ルールの関数を試し、ページなしで遊びます。 |
+| [Logic puzzles](docs/guides/logic-puzzles.md) · [日本語](docs/guides/ja/logic-puzzles.md) | Play blocks, tubes and screws.<br>ブロック、チューブ、ネジのパズルを扱います。 |
+| [Pins and ropes](docs/guides/pins-and-ropes.md) · [日本語](docs/guides/ja/pins-and-ropes.md) | Run pin and rope puzzles one step at a time.<br>ピンとロープのパズルを1ステップずつ進めます。 |
+| [Draw and grab](docs/guides/draw-and-grab.md) · [日本語](docs/guides/ja/draw-and-grab.md) | Draw a shield or stretch an arm.<br>盾を描くか、アームを伸ばします。 |
+| [Choice Story](docs/guides/choice-story.md) · [日本語](docs/guides/ja/choice-story.md) | Choose tools and retry stages.<br>道具を選び、場面をやり直します。 |
+| [Bounded search](docs/guides/bounded-search.md) · [日本語](docs/guides/ja/bounded-search.md) | Read solver limits and results.<br>探索の上限と結果を読み解きます。 |
+| [Physics core](docs/guides/physics-core.md) · [日本語](docs/guides/ja/physics-core.md) | Step a world with repeatable results.<br>結果を再現できる物理の世界を進めます。 |
+| [Mount and embed](docs/guides/mount-and-embed.md) · [日本語](docs/guides/ja/mount-and-embed.md) | Mount a board and clean it up.<br>盤を表示し、使い終わったら片づけます。 |
+| [Puzzle recipes / パズルの実践例](docs/guides/puzzle-recipes.md) | Find games, solve levels and replay moves.<br>ゲームを探し、レベルを解いて、手順を再現します。 |
+| [Embedding and accessibility / 埋め込みとアクセシビリティ](docs/guides/embed-and-accessibility.md) | Configure the player, tag and controls.<br>プレイヤー、タグ、操作方法を設定します。 |
+| [Troubleshooting](docs/guides/troubleshooting.md) · [日本語](docs/guides/ja/troubleshooting.md) | Check indexing, search limits and controller setup.<br>番号の数え方、探索の上限、コントローラーの設定を確認します。 |
+| [Upgrading](docs/guides/upgrading.md) · [日本語](docs/guides/ja/upgrading.md) | Upgrade within 0.x.<br>0.x の範囲で更新します。 |
+| [Architecture](docs/guides/architecture.md) · [日本語](docs/guides/ja/architecture.md) | Read about rules, physics and the source tree.<br>ルール、物理エンジン、ソースツリーを確認できます。 |
 
 ## Theming / テーマ
 

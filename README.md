@@ -735,7 +735,7 @@ Ideas, bug reports and pull requests are welcome in the [issues](https://github.
 
 ## Changes
 
-Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.3.1, puts a colon after the French labels on the game screens.
+Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.4.0, adds tags to every game and level, and a search by name or kind.
 
 ## Licence
 

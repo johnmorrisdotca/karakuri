@@ -12,6 +12,17 @@ test("the page opens with no complaint, lists the eight games, and plays the one
   expect(errors).toEqual([]);
 });
 
+test("a game search link filters the chooser and opens a matching game", async ({ page }) => {
+  const errors = await open(page, `?q=${encodeURIComponent("色分けパズル")}&game=pin-rescue&level=3`);
+  await expect(page.locator(`${at("games")} button`)).toHaveCount(1);
+  await expect(page.locator(at("game-tube-sort"))).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(at("level-3"))).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(`${at("board")} .karakuri`)).toHaveAttribute("data-game", "tube-sort");
+  await page.goto("/?q=snorfwinkel&lang=en");
+  await expect(page.locator(at("games"))).toHaveText("No games match this search.");
+  expect(errors).toEqual([]);
+});
+
 test("a page that keeps room round the board can say how much height it may take", async ({ page }) => {
   const errors = await open(page, "?game=tube-sort");
   const heights = await page.evaluate(async () => {

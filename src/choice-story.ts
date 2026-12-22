@@ -2,6 +2,8 @@
 // helps. The right tool finishes the stage and the next begins; the wrong one plays its failure and the stage is tried again. State is plain data and every
 // function returns a new one. The words are in storyWords.ts, the pictures in storyTools.ts and storyScenes.ts, the taps in choiceStoryView.ts.
 
+import { tagLevels } from "./game-tags.ts";
+
 /** A tool the player may choose. */
 export type ToolId =
   | "umbrella"
@@ -62,7 +64,7 @@ export interface Story {
  * console.log(STORIES.length);
  * ```
  */
-export const STORIES: readonly Story[] = [
+export const STORIES = tagLevels<Story>("choice-story", [
   {
     stages: [
       { problem: "rain", tools: ["umbrella", "sunglasses"], right: 0 },
@@ -91,7 +93,7 @@ export const STORIES: readonly Story[] = [
       { problem: "chest", tools: ["spoon", "key"], right: 1 },
     ],
   },
-];
+]);
 
 /** How a story stands. */
 export interface StoryState {

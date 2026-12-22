@@ -3,7 +3,7 @@
 // spoken in the language the header's chooser picks.
 
 import { say, wordKey } from "./dist/index.js";
-import { KARAKURI_GAME_IDS, KARAKURI_GAMES, mountKarakuri } from "./dist/play-entry.js";
+import { findGames, KARAKURI_GAME_IDS, KARAKURI_GAMES, mountKarakuri } from "./dist/play-entry.js";
 import "./dist/element-define.js";
 
 // The page's own words, in the two languages it speaks. Set as text, never as HTML. The names and rules of the games are the package's own.
@@ -16,6 +16,7 @@ const WORDS = {
     name: "Karakuri (からくり) is Japanese for a clever mechanism: a trick, a puzzle box, a wind-up toy.",
     nameLink: "About the name",
     game: "Game",
+    noGames: "No games match this search.",
     level: "Level",
     keepTitle: "Your progress",
     keep: "The levels you win, and the game and level you were on, stay on this device.",
@@ -35,6 +36,7 @@ const WORDS = {
     name: "「からくり」は、巧みな仕掛けのこと。仕掛け箱やぜんまいじかけのおもちゃのことです。",
     nameLink: "名前について（英語）",
     game: "ゲーム",
+    noGames: "検索に合うゲームがありません。",
     level: "レベル",
     keepTitle: "進み具合",
     keep: "クリアしたレベルと、最後に遊んだゲームとレベルは、この端末に残ります。",
@@ -66,11 +68,14 @@ const write = (value) => {
 };
 
 const kept = read();
-let game = KARAKURI_GAME_IDS.includes(params.get("game"))
+const query = params.get("q")?.trim();
+const gameIds = query ? findGames({ text: query }).map(({ id }) => id) : KARAKURI_GAME_IDS;
+const preferredGame = KARAKURI_GAME_IDS.includes(params.get("game"))
   ? params.get("game")
   : KARAKURI_GAME_IDS.includes(kept.game)
     ? kept.game
     : KARAKURI_GAME_IDS[0];
+let game = gameIds.includes(preferredGame) ? preferredGame : (gameIds[0] ?? preferredGame);
 const levels = { ...(kept.levels ?? {}) };
 const won = { ...(kept.won ?? {}) };
 const manual = params.get("clock") === "manual";
@@ -110,10 +115,11 @@ function button(label, pressed, onClick, testid, title) {
 
 function draw() {
   gamesBox.replaceChildren(
-    ...KARAKURI_GAME_IDS.map((id) =>
+    ...gameIds.map((id) =>
       button(say(lang(), `game_${wordKey(id)}`), id === game, () => choose(id, levelOf(id)), `game-${id}`),
     ),
   );
+  if (gameIds.length === 0) gamesBox.textContent = WORDS[lang()].noGames;
   levelsBox.replaceChildren(
     ...Array.from({ length: KARAKURI_GAMES[game].levels }, (_, i) => {
       const n = i + 1;

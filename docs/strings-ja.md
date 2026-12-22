@@ -1,6 +1,6 @@
 # Karakuri's words, in English and Japanese
 
-Made from `src/strings.ts` (and the stories' words in `src/storyWords.ts`) by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.
+Made from `src/strings.ts`, `src/story-words.ts` and `src/tags.ts` by `pnpm docs:make`; a test fails if the lists differ from the source.
 
 **The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown.
@@ -53,6 +53,7 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `gridWon` | The key is out, in {used} moves. The fewest possible is {fewest}. | {used}手でカギが出ました。最短は{fewest}手です。 |
 | `gridWonBest` | The key is out in {used} moves: the fewest possible! | {used}手でカギが出ました。これが最短です！ |
 | `gridLost` | Out of moves: all {limit} are used. Try again, and slide the blocks that are in the key's way first. | 手数を使い切りました（{limit}手）。もう一度。まずカギの前をふさぐブロックをどけましょう。 |
+| `noGames` | No games match this search. | 検索に合うゲームがありません。 |
 | `game_save_the_character` | Save the Character | キャラを守れ |
 | `game_pin_rescue` | Pin Rescue | ピンを抜け |
 | `game_nuts_and_bolts` | Nuts and Bolts | ナットとボルト |
@@ -134,3 +135,30 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `s43_prompt` | The treasure chest is locked. | たからばこにかぎがかかっています。 |
 | `s43_right` | Click! The key opens the chest. Shiny treasure! | カチャッ！かぎでふたが開き、ぴかぴかのたからものです。 |
 | `s43_wrong` | Clink! A spoon cannot open a lock. | カチン！スプーンではかぎは開けられません。 |
+
+## Game tags
+
+| Tag | English | Japanese |
+| --- | --- | --- |
+| `physics` | Physics | 物理パズル (ぶつりぱずる) |
+| `physics` search words | physics puzzles | 物理演算パズル |
+| `line-drawing` | Line drawing | 線を描く (せんをかく) |
+| `line-drawing` search words | draw a line | 線を引く |
+| `rescue` | Rescue | 救出 (きゅうしゅつ) |
+| `rescue` search words | save the hero | 助ける |
+| `pin-pulling` | Pin pulling | ピン抜き (ぴんぬき) |
+| `pin-pulling` search words | pull pins | ピンを抜く |
+| `screw-removal` | Screw removal | ネジ外し (ねじはずし) |
+| `screw-removal` search words | unscrew | ネジを外す |
+| `arm-control` | Arm control | アーム操作 (あーむそうさ) |
+| `arm-control` search words | stretch an arm | アームを伸ばす |
+| `sliding-block` | Sliding block | スライドパズル (すらいどぱずる) |
+| `sliding-block` search words | sliding blocks | ブロックを動かす |
+| `rope-cutting` | Rope cutting | ロープ切り (ろーぷきり) |
+| `rope-cutting` search words | cut ropes | ロープを切る |
+| `colour-sorting` | Colour sorting | 色分けパズル (いろわけぱずる) |
+| `colour-sorting` search words | sort by colour, color sorting | 色をそろえる |
+| `tool-choice` | Tool choice | 道具選び (どうぐえらび) |
+| `tool-choice` search words | choose a tool | 道具を選ぶ |
+| `story` | Story | 物語 (ものがたり) |
+| `story` search words | stories | お話 |

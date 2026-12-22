@@ -1,9 +1,9 @@
 // The documents and the demo, held to the source. Plain JavaScript, so that reading files needs no Node types.
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import process from "node:process";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { FAMILY, familyRepo } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { describe, expect, it } from "vitest";
 
+import { wordsDocument } from "../scripts/docs.mjs";
 import { KARAKURI_GAME_IDS, KARAKURI_GAMES } from "./games.ts";
 import { GRID_ESCAPE_LEVELS } from "./grid-escape.levels.ts";
 import { movesAllowed } from "./grid-escape.ts";
@@ -139,24 +139,8 @@ describe("the README's promises", () => {
     ["ja", "Japanese"],
     ["fr", "French"],
   ])
-    it(`keeps docs/strings-${code}.md as the games' words, English beside ${name} (pnpm docs:make rewrites it)`, () => {
-      const cell = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
-      const lines = [
-        `# Karakuri's words, in English and ${name}`,
-        "",
-        "Made from `src/strings.ts` (and the stories' words in `src/storyWords.ts`) by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
-        "",
-        `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
-        "open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown.",
-        "",
-        `| Name | English | ${name} |`,
-        "| --- | --- | --- |",
-      ];
-      for (const key of Object.keys(KARAKURI_STRINGS.en))
-        lines.push(`| \`${key}\` | ${cell(KARAKURI_STRINGS.en[key])} | ${cell(KARAKURI_STRINGS[code][key] ?? "")} |`);
-      const made = `${lines.join("\n")}\n`;
-      if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
-      expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
+    it(`keeps docs/strings-${code}.md as the games' words and tags, English beside ${name}`, () => {
+      expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(wordsDocument(code));
     });
 
   it("has Japanese and French for every English word, and the same {names} in each", () => {

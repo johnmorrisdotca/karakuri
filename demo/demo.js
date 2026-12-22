@@ -16,7 +16,6 @@ const WORDS = {
     name: "Karakuri (からくり) is Japanese for a clever mechanism: a trick, a puzzle box, a wind-up toy.",
     nameLink: "About the name",
     game: "Game",
-    noGames: "No games match this search.",
     level: "Level",
     keepTitle: "Your progress",
     keep: "The levels you win, and the game and level you were on, stay on this device.",
@@ -36,7 +35,6 @@ const WORDS = {
     name: "「からくり」は、巧みな仕掛けのこと。仕掛け箱やぜんまいじかけのおもちゃのことです。",
     nameLink: "名前について（英語）",
     game: "ゲーム",
-    noGames: "検索に合うゲームがありません。",
     level: "レベル",
     keepTitle: "進み具合",
     keep: "クリアしたレベルと、最後に遊んだゲームとレベルは、この端末に残ります。",
@@ -119,7 +117,7 @@ function draw() {
       button(say(lang(), `game_${wordKey(id)}`), id === game, () => choose(id, levelOf(id)), `game-${id}`),
     ),
   );
-  if (gameIds.length === 0) gamesBox.textContent = WORDS[lang()].noGames;
+  if (gameIds.length === 0) gamesBox.textContent = say(lang(), "noGames");
   levelsBox.replaceChildren(
     ...Array.from({ length: KARAKURI_GAMES[game].levels }, (_, i) => {
       const n = i + 1;

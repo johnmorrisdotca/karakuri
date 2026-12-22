@@ -11,7 +11,7 @@ Draw a shield, pull the pins, unscrew the plates, stretch an arm round pegs, sli
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/karakuri/docs/api/main/index.html"><img alt="21.9 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-21.9%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/karakuri/docs/api/main/index.html"><img alt="23.2 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-23.2%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/karakuri#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -174,6 +174,24 @@ Each picture is the real game, drawn by the package on a canvas and taken from [
 Each game's rules, levels and tests are written up in [docs/](./docs): [Save the Character](./docs/save-the-character.md), [Pin Rescue](./docs/pin-rescue.md), [Nuts and Bolts](./docs/nuts-and-bolts.md),
 [Stretch Grabber](./docs/stretch-grabber.md), [Grid Escape](./docs/grid-escape.md), [Rope Cut](./docs/rope-cut.md), [Tube Sort](./docs/tube-sort.md), [Choice Story](./docs/choice-story.md) and
 [the physics](./docs/physics.md).
+
+### Find games by kind
+
+Use `findGames` from `/play` to search game names, rules and tags in English, Japanese or French. A demo link with `?q=sliding%20blocks` opens Grid Escape and shows only matching games in the chooser.
+
+```ts
+import { facets, findGames } from "@johnmorrisdotca/karakuri/play";
+
+console.log(findGames({ text: "sliding blocks" }).map((game) => game.id));
+console.log(facets({ tag: "rope-cutting" }).tags.physics);
+```
+
+```text
+[ 'grid-escape' ]
+1
+```
+
+Each `KARAKURI_GAMES` entry and each fixed record in `/levels` carries sorted `tags`, including broader tags. `TAGS` in either entry gives their names, Japanese readings and search words. Pass one tag id or an array of ids to match any of them. `facets(query).tags` counts the matching games once per tag. Pin Rescue's gold level keeps the pin-pulling and physics tags, with rescue reserved for the hero levels.
 
 ## Use it in your project
 

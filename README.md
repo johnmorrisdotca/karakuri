@@ -40,7 +40,7 @@ Karakuri is a set of hyper-casual puzzle games made to be dropped into a page, a
 is a controller that holds one level, turns the pointer into the game's moves and draws on a canvas; a player puts it in
 the page with one call or one tag, and the rules underneath are plain functions you can run anywhere.
 
-## In 30 seconds
+## In 30 seconds / 30秒で試す
 
 ```sh
 npm install @johnmorrisdotca/karakuri
@@ -69,7 +69,7 @@ import { TUBE_SORT_LEVELS } from "@johnmorrisdotca/karakuri/levels";
 const { solution } = tubeSort.solveTubes(TUBE_SORT_LEVELS[1].tubes);   // a way to win level 2, found by search
 ```
 
-## Who it is for
+## Who it is for / こんな方に
 
 - **Game and puzzle sites** that want small games with the rules already right: levels everybody plays alike, a win and a loss that
   mean something, a finger-sized board, and the words in English, Japanese and French. A game can be shown with its own buttons (`ui: "board"`) and listened to through one event.
@@ -77,7 +77,7 @@ const { solution } = tubeSort.solveTubes(TUBE_SORT_LEVELS[1].tubes);   // a way 
   particle liquid that give the same frames everywhere, held by tests that compare whole simulations bit for bit between Node, Chromium and WebKit.
 - **Teachers and parents**: nothing is timed against you except where the game says, the words are plain, nothing worse than a splash ever happens, and a loss always offers another try.
 
-## Features
+## Features / 特長
 
 - **Eight games** (below), each with levels that step up, a clear win and loss and a Restart. Every level of every game is proved by the tests: the winning moves are played on the rules, and so is a way to lose.
 - **A deterministic physics core**: a fixed time step, arithmetic and square roots only, so the same inputs give the same frames in every browser and on every server.
@@ -87,7 +87,7 @@ const { solution } = tubeSort.solveTubes(TUBE_SORT_LEVELS[1].tubes);   // a way 
 - **English, Japanese and French** words for every game, board and button, listed in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md).
 - **Zero dependencies**, for the package and for what it draws: every picture is drawn in code.
 
-### What's in it
+### What's in it / 収録ゲームの画面
 
 Each picture is the real game, drawn by the package on a canvas and taken from [the demo](https://johnmorrisdotca.github.io/karakuri/) with `pnpm screenshots:readme`, in light and dark. Every level is the same each run: the clock is held, and only the moves the script makes move time.
 
@@ -158,7 +158,7 @@ Each picture is the real game, drawn by the package on a canvas and taken from [
 </tr>
 </table>
 
-## The games
+## The games / ゲーム一覧
 
 | Id | Name | You | Levels | Win | Lose |
 | --- | --- | --- | --- | --- | --- |
@@ -175,27 +175,9 @@ Each game's rules, levels and tests are written up in [docs/](./docs): [Save the
 [Stretch Grabber](./docs/stretch-grabber.md), [Grid Escape](./docs/grid-escape.md), [Rope Cut](./docs/rope-cut.md), [Tube Sort](./docs/tube-sort.md), [Choice Story](./docs/choice-story.md) and
 [the physics](./docs/physics.md).
 
-### Find games by kind
+## Use it in your project / プロジェクトで使う
 
-Use `findGames` from `/play` to search game names, rules and tags in English, Japanese or French. A demo link with `?q=sliding%20blocks` opens Grid Escape and shows only matching games in the chooser.
-
-```ts
-import { facets, findGames } from "@johnmorrisdotca/karakuri/play";
-
-console.log(findGames({ text: "sliding blocks" }).map((game) => game.id));
-console.log(facets({ tag: "rope-cutting" }).tags.physics);
-```
-
-```text
-[ 'grid-escape' ]
-1
-```
-
-Each `KARAKURI_GAMES` entry and each fixed record in `/levels` carries sorted `tags`, including broader tags. `TAGS` in either entry gives their names, Japanese readings and search words. Pass one tag id or an array of ids to match any of them. `facets(query).tags` counts the matching games once per tag. Pin Rescue's gold level keeps the pin-pulling and physics tags, with rescue reserved for the hero levels.
-
-## Use it in your project
-
-### Install under another name
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install puzzle-games@npm:@johnmorrisdotca/karakuri
@@ -206,7 +188,7 @@ import { tubeSort } from "puzzle-games";
 console.log(tubeSort.topOf([1,1]));
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/karakuri
@@ -216,38 +198,7 @@ yarn add @johnmorrisdotca/karakuri
 
 It is ES modules only, with its types included, and needs Node 22 or later outside a browser. A page with no bundler loads the tag from a CDN (`@0` is the major version).
 
-### The player and the tag
-
-The player is `mountKarakuri(host, options)` from `@johnmorrisdotca/karakuri/play`, and the tag is `<karakuri-board>` from
-`@johnmorrisdotca/karakuri/element/define` (its class alone is `@johnmorrisdotca/karakuri/element`). The rules of every game are in the main entry
-`@johnmorrisdotca/karakuri` (a namespace for each: `gridEscape`, `tubeSort`, `nutsAndBolts`, `pinRescue`, `ropeCut`, `stretchGrabber`, `saveTheCharacter`, `choiceStory`), the level lists in
-`@johnmorrisdotca/karakuri/levels`, and the physics core on its own in `@johnmorrisdotca/karakuri/physics`.
-
-```ts no-check
-import { mountKarakuri } from "@johnmorrisdotca/karakuri/play";
-
-const board = mountKarakuri(host, {
-  game: "rope-cut",          // one of the eight ids above
-  level: 3,                  // from 1
-  lang: "ja",                // "en" or "ja"; the page's language if left out
-  ui: "board",               // "full" (default) draws a bar, a result card and buttons; "board" is the canvas alone
-  room: () => window.innerHeight - 280,  // the most height the board may take, if the page keeps more round it than the default allows
-  onStatus: ({ level, status, text, info }) => { /* "playing" at the start, then "won" or "lost"; text and info are words in the player's language */ },
-});
-board.restart();             // the same level again
-board.setLevel(4);           // another level of the same game
-board.advance(60);           // step the game 60 sixtieths of a second now (with clock: "manual", the only thing that moves time)
-board.destroy();
-```
-
-The tag takes the same things as attributes: `game`, `level`, `lang`, `ui` and `clock` (`real` or `manual`), fires `karakuri-status` with `{ game, level, status, result, text, info }` in `detail`, and has the methods `restart()` and `setLevel(n)`.
-
-### Rules and controllers
-
-A game of the package is a `Controller`: `createController(game, level)` from `/play` gives one without a page, with `pointerDown`, `pointerMove`, `pointerUp`, `tick` and `draw`, and `snapshot()` for plain data to read.
-Everything that thinks about a level is a pure function on plain state in its own namespace: a state in, a new state out.
-
-### In a framework
+### In a framework / フレームワークで使う
 
 The tag `<karakuri-board>` is a native custom element, so every framework can carry it; it needs its module imported once, in code that runs in the browser. Its status event is `karakuri-status`, with `{ game, level, status, result, text, info }` in `detail`.
 
@@ -322,17 +273,11 @@ export class LevelComponent {
 }
 ```
 
-### Embed builder and host options
-
-[Build a puzzle-game embed](https://johnmorrisdotca.github.io/karakuri/builder.html), preview a level and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. It reads no storage. `size` is small/medium/large (320/480/640px), with optional pixel `width`, device/light/dark `theme`, spoken `label` and `controls`. The existing `ui` remains a full/board alias. `keyboard` defaults on; `keyboard-step` sets arrow movement (10 game units by default, with Shift always one).
-
-Every attribute reflects to a property (`keyboardStep` for the hyphenated name). `mount`, `restart()` and `setLevel()` remain; `options` accepts all native mounted choices, callbacks, a room function and a matching host `controller`. Presentation/clock changes preserve the native controller and progress. `defineBoard` accepts custom tags and safely does nothing on a server. The SDK adds `controller`, `keyboard` and `keyboardStep` to `MountOptions`; `karakuri-status` keeps its detail, now bubbling across shadow roots, with `karakuri-change`, `karakuri-load` and `karakuri-error` available too. See [the embed guide](docs/embeds.md).
-
-## Examples
+## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print.
 
-### A level on a page with no script of your own
+### A level on a page with no script of your own / スクリプトを書かずにレベルをページに置く
 
 Save this as a file and open it: two levels, side by side in the page, each a canvas that is played by finger or mouse. The tag registers itself when its module is imported, and `@0` is the major version.
 
@@ -350,7 +295,7 @@ Save this as a file and open it: two levels, side by side in the page, each a ca
 </script>
 ```
 
-### A board you steer from a script
+### A board you steer from a script / スクリプトから盤を操作する
 
 `mountKarakuri` puts a game in any element and hands back a handle. With `clock: "manual"` nothing moves until you `advance`, which is how the pictures in this README are taken, and how a test plays a level.
 
@@ -368,7 +313,7 @@ document.querySelector("#again")!.addEventListener("click", () => board.restart(
 document.querySelector("#next")!.addEventListener("click", () => board.setLevel(4));
 ```
 
-### Solve Tube Sort by search
+### Solve Tube Sort by search / チューブ仕分けを探索で解く
 
 Every rule is a pure function, so a level can be solved without a page. `solveTubes` searches for a way to win and gives its pours; `pourTubes` plays them.
 
@@ -390,104 +335,7 @@ console.log(tubeSort.isSolved(tubes), tubes);
 true [ [ 2, 2, 2 ], [ 1, 1, 1, 1 ], [ 0, 0, 0, 0 ], [ 2 ], [ 3, 3, 3, 3 ] ]
 ```
 
-### Grid Escape: the fewest moves, proved
-
-Grid Escape's search is exhaustive over every position the blocks can reach, so the number it gives is a proof, and a level allows twice the fewest and six more.
-
-```ts
-import { gridEscape } from "@johnmorrisdotca/karakuri";
-import { GRID_ESCAPE_LEVELS, gridPuzzleOf } from "@johnmorrisdotca/karakuri/levels";
-
-const puzzle = gridPuzzleOf(GRID_ESCAPE_LEVELS[1]!);            // level 2
-console.log(gridEscape.gridRows(puzzle));                       // letters are blocks, K is the key, a dot is empty
-const best = gridEscape.solveGrid(puzzle)!;
-let game = gridEscape.newGridGame(puzzle, gridEscape.movesAllowed(best.fewest));
-for (const [block, to] of best.moves) game = gridEscape.slide(game, block, to);
-console.log(`fewest ${best.fewest}, allowed ${game.limit}:`, game.status, "in", game.moves, "moves");
-```
-
-```text
-[ '..iicf', '..a.cf', 'KKagcf', '.j.gkk', '.jeehh', '.jddbb' ]
-fewest 13, allowed 32: won in 13 moves
-```
-
-### Pin Rescue: which pin first?
-
-A physics level is a function too: `playPulls` pulls the pins in an order and runs until things are still. Here, every order of the three pins of level 2; only one saves the hero.
-
-```ts
-import { pinRescue } from "@johnmorrisdotca/karakuri";
-import { PIN_RESCUE_LEVELS } from "@johnmorrisdotca/karakuri/levels";
-
-const level = PIN_RESCUE_LEVELS[1]!;
-const orders = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
-for (const order of orders) {
-  const game = pinRescue.playPulls(level, order);
-  console.log(order.join(" "), "->", game.status, game.loss ?? "");
-}
-```
-
-```text
-0 1 2 -> lost lava
-0 2 1 -> lost lava
-1 0 2 -> won 
-1 2 0 -> lost lava
-2 0 1 -> lost lava
-2 1 0 -> lost lava
-```
-
-### Choice Story: a story in three stages
-
-Choice Story is four short stories of three stages, each asking for one of two tools. A wrong tool fails the stage, and `retryStage` tries it again.
-
-```ts
-import { choiceStory } from "@johnmorrisdotca/karakuri";
-
-let story = choiceStory.newStory(0);
-const right = ([0, 1] as const).find((tool) => choiceStory.isRight(story, tool))!;
-story = choiceStory.choose(story, right === 0 ? 1 : 0);          // the wrong tool
-console.log("failed:", story.failed, "slips:", story.slips);
-story = choiceStory.retryStage(story);
-for (let stage = 0; stage < 3; stage += 1) story = choiceStory.choose(story, ([0, 1] as const).find((tool) => choiceStory.isRight(story, tool))!);
-console.log(story.status, "after stage", story.stage + 1, "with", story.slips, "slip");
-```
-
-```text
-failed: true slips: 1
-won after stage 3 with 1 slip
-```
-
-### Play a level by pointer, without a page
-
-`createController` gives a game with no page: the pointer, a fixed step and a snapshot of plain data. This plays Tube Sort level 2 the way a person does, by tapping a tube and then another, and the status ends `won`.
-
-```ts
-import { tubeSort } from "@johnmorrisdotca/karakuri";
-import { TUBE_SORT_LEVELS } from "@johnmorrisdotca/karakuri/levels";
-import { createController } from "@johnmorrisdotca/karakuri/play";
-
-const board = createController("tube-sort", 2);
-const tap = (tube: number) => {
-  const centre = (board.snapshot() as { centres: { x: number; y: number }[] }).centres[tube]!;
-  board.pointerDown(centre, 1);
-  board.pointerUp(centre, 1);
-  for (let step = 0; step < 200 && board.animating; step += 1) board.tick();   // let the pour finish
-};
-for (const [from, to] of tubeSort.solveTubes(TUBE_SORT_LEVELS[1]!.tubes).solution!.pours) {
-  tap(from);
-  tap(to);
-}
-console.log(board.status, board.result);
-board.restart();
-console.log(board.status);
-```
-
-```text
-won { key: 'tubeWon', values: { n: 12 } }
-playing
-```
-
-### The physics core on its own
+### The physics core on its own / 物理エンジンだけを使う
 
 The four physics games share one small world of circles and capsules, rope chains and a particle liquid. It uses only `+ - * /` and `Math.sqrt`, on a fixed step of 1/60 s, so two runs give the same numbers exactly, in Node and in every browser.
 
@@ -509,7 +357,7 @@ console.log(a.length, "numbers; the same both times:", JSON.stringify(a) === JSO
 7 numbers; the same both times: true ; step 0.016666666666666666
 ```
 
-### A look of your own
+### A look of your own / 見た目を変える
 
 ```css
 .karakuri {
@@ -525,7 +373,7 @@ The [documentation](https://johnmorrisdotca.github.io/karakuri/docs/) provides p
 
 Every export of every entry point is in the [API reference](https://johnmorrisdotca.github.io/karakuri/api.html), made from the source when the demo is built.
 
-### Entry points
+### Entry points / エントリーポイント
 
 | Import | What it holds |
 | --- | --- |
@@ -536,7 +384,7 @@ Every export of every entry point is in the [API reference](https://johnmorrisdo
 | `@johnmorrisdotca/karakuri/element` | The `<karakuri-board>` class alone |
 | `@johnmorrisdotca/karakuri/element/define` | Defines `<karakuri-board>` by being imported |
 
-### The calls to learn first
+### The calls to learn first / 最初に覚える関数
 
 | Call | What it does |
 | --- | --- |
@@ -547,7 +395,7 @@ Every export of every entry point is in the [API reference](https://johnmorrisdo
 | `choiceStory.newStory(n)` and `choose(state, tool)` | A story, and a tool chosen |
 | `createWorld`, `addBody`, `stepWorld` (`/physics`) | The physics core |
 
-## Theming
+## Theming / テーマ
 
 The colours are custom properties on `.karakuri`, so a page changes any of them with one line of CSS. They follow `prefers-color-scheme`, and `data-theme` on the root forces either.
 
@@ -566,7 +414,7 @@ The colours are custom properties on `.karakuri`, so a page changes any of them 
 | `--kk-stone` | stone | `#8d8a82` | `#a7a399` |
 | `--kk-paper` | light colour on top of the others | `#fffdf7` | `#fffdf7` |
 
-## Limits
+## Limits / 上限と制約
 
 | What | Limit |
 | --- | --- |
@@ -579,47 +427,43 @@ The colours are custom properties on `.karakuri`, so a page changes any of them 
 | Save the Character | one line, of up to the level's ink; a line shorter than 28 units is thrown away |
 | Stretch Grabber | the tip moves 2.5 units at a time, so a thin wall cannot be jumped |
 
-## Accessibility
+## Accessibility / アクセシビリティ
 
-- **The board is named and its result is spoken.** The canvas is a focusable play area with a label (or an image when keyboard is disabled) that says the game, the level and its rules ("Tube Sort, level 3." and the rules), and the result ("Every tube is one colour, in 12 pours.") and the level's line are in a polite live region, so a screen reader hears how a level ended without moving focus.
-- **The buttons are real buttons.** Restart, Previous and Next level are native buttons, at least 44 pixels square, with labels in English or Japanese, so they are reached with Tab and pressed with Enter or Space. With `ui: "board"` the page draws its own.
-- **A board is played by pointer.** A finger, a mouse or a pen plays every game; a game that only needs taps leaves the page its own scrolling, and one that reads a drag stops it only on the board. **The focused canvas also accepts the keyboard.** Arrows move a visible cursor; Shift moves one game unit, Enter/Space taps or starts/ends a drag, Escape cancels, and Home centres it. A polite live region reports cursor coordinates and pressing state. This uses the same controller pointer methods as touch and mouse.
-- **Colour carries a meaning, with shape beside it.** Danger is red and also a shape (lava and spikes, a red blob, a laser), safe places are dashed and starred, and the colours of the tubes' contents each carry a small shape, so two colours are not told apart by hue alone.
-- **Motion is the game.** The physics games move because they are physics; a level never moves on a timer except where it says so, and nothing is timed against you. Under `prefers-reduced-motion` the result card drops its blur, and `clock: "manual"` holds time still until the page advances it. There is no setting yet that slows or stills the games themselves.
-- **Light and dark** follow the page, and every colour is a custom property (see [Theming](#theming)); the colour pairs have not been measured against WCAG contrast ratios.
-- **Not yet.** The Japanese has not been read by a native reader (see [Languages](#languages)).
+The board supports pointer and keyboard play and announces results. The [accessibility guide](docs/guides/embed-and-accessibility.md#accessibility--アクセシビリティ) explains the controls, screen reader messages, colour and motion.
 
-## Browser support
+盤はポインターとキーボードで操作でき、結果は読み上げられます。操作方法、スクリーンリーダーの読み上げ、色と動きについては、[アクセシビリティのガイド](docs/guides/embed-and-accessibility.md#accessibility--アクセシビリティ)をご覧ください。
+
+## Browser support / 対応ブラウザー
 
 Any browser with pointer events and a canvas: current Chrome, Edge, Firefox and Safari, on a phone or a desk. The demo's tests run in Chromium and WebKit, on this Mac and in the Linux image CI uses,
 with a finger (Chromium's touch events) and with the mouse.
 
-## Languages
+## Languages / 言語
 
 The words are English, Japanese and French (chosen by `lang`, or any `ja-*` or `fr-*` page): the games' names and rules, the buttons, every line a game says as it goes, the tools and stories of Choice Story, and what is drawn on the canvas. The demo page switches between English and Japanese; its builder and embed page also offer French. The Japanese and French have not yet been read by a native reader: corrections are welcome as a *Fix a translation* issue.
 
-## Roadmap
+## Roadmap / 今後の予定
 
 Sound, more levels for each game and more sharing tools are next. Nothing here is promised for a date.
 
-## Architecture
+## Architecture / 仕組み
 
 The native rule namespaces, physics, controllers and player are explained in the [architecture guide](docs/guides/architecture.md), which preserves the complete original source tree.
 
-## The name
+## The name / 名前の由来
 
 Karakuri (からくり) is Japanese for a clever mechanism: the trick of a puzzle box, the hidden gears of a wind-up toy. The games are small mechanisms, and so is the physics under them.
 
-## Where it comes from, and where it is used
+## Where it comes from, and where it is used / ゲームの由来と利用例
 
 These are the kind of small games that fill phones: draw a line, pull a pin, sort some colours, slide blocks out of the way. Their rules are common property and every one here is written in our own words; every picture is drawn in code and every word is the package's own.
 The names are plain on purpose, and the games are not copies of any one product: Rope Cut, for one, is a game of its own with a lantern, hooks and a pit.
 
-### Used by
+### Used by / 利用例
 
 Using Karakuri in something? Open an *Add my project* issue and we will add you.
 
-### The family
+### The family / 関連パッケージ
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
 Karakuri is one of forty-three packages, each made for the same site, each at
@@ -702,7 +546,7 @@ Karakuri is one of forty-three packages, each made for the same site, each at
 **This package is Karakuri.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 Run `pnpm check` for Biome lint, strict TypeScript, the build, Vitest with a V8 coverage floor, and the package and source size checks. Coverage floors can only rise. The coverage report is in `coverage/index.html`.
 
@@ -729,14 +573,14 @@ To refresh screenshots after an intentional change, run `pnpm test:demo e2e/main
 
 意図した変更の後でスクリーンショットを更新するには、CI と同じ Playwright イメージで上のコマンドに `e2e/main-views.demo.mjs --update-snapshots=changed` を付けて実行します。ワークツリーでは割り当てられたポートを `KARAKURI_BROWSER_PORT` に指定できます。
 
-## Contributing
+## Contributing / コントリビューション
 
 Ideas, bug reports and pull requests are welcome in the [issues](https://github.com/johnmorrisdotca/karakuri/issues). See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-## Changes
+## Changes / 変更履歴
 
 Every release is written up in [CHANGELOG.md](./CHANGELOG.md). The latest release, 0.3.1, puts a colon after the French labels on the game screens.
 
-## Licence
+## Licence / ライセンス
 
 [MIT](./LICENSE) © John Morris. The code, the pictures drawn in it and the words are all the package's own; nothing is copied from another game.

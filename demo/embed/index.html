@@ -4,6 +4,9 @@ html, body, main { margin: 0; width: 100%; height: 100%; background: transparent
 main { display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box; }
 h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 karakuri-board { max-height: 100%; }
+main { padding-bottom: 28px; }
+@media (max-width:420px) { main { padding-bottom: 46px; } }
+kazoku-page-credits { position: fixed; right: 4px; bottom: 2px; left: 4px; font-size: 12px; text-align: right; }
 </style></head><body><main><h1>Karakuri</h1></main><script type="module">
 import "../dist/element-define.js";
 import { KARAKURI_GAME_IDS, KARAKURI_GAMES } from "../dist/games.js";
@@ -14,4 +17,4 @@ for(const[name,choices]of[["theme",["auto","light","dark"]],["size",["small","me
 for(const[name,min,max]of[["width",100,2000],["level",1,KARAKURI_GAMES[game].levels],["keyboard-step",1,100]]){const value=query.get(name);if(value!==null&&/^\d+$/.test(value)&&Number(value)>=min&&Number(value)<=max)board.setAttribute(name,value);}
 for(const name of["controls","keyboard"])if(query.has(name)&&["","true","on","1","false","off","no","0"].includes(query.get(name).trim().toLowerCase()))board.setAttribute(name,query.get(name));const label=query.get("label");if(label!==null&&label.length<=200)board.setAttribute("label",label);if(["ja","fr"].includes(query.get("lang")))document.documentElement.lang=query.get("lang");
 for(const type of["karakuri-load","karakuri-status","karakuri-change","karakuri-error"])board.addEventListener(type,event=>{if(parent!==window)parent.postMessage({type:event.type,detail:JSON.parse(JSON.stringify(event.detail))},"*");});document.querySelector("main").append(board);
-</script></body></html>
+</script><!--frame:credits--><script type="module" src="../page-frame.js"></script></body></html>

@@ -1,7 +1,7 @@
 /* Karakuri's own look, after family.css: the choosers, and the game on its table. */
 :root {
-  --intro-room: 11rem;
-  --intro-room-wide: 6rem;
+  --intro-room: 3.5rem;
+  --intro-room-wide: 4rem;
 }
 .setup {
   margin-top: 10px;
@@ -93,9 +93,3 @@
   opacity: 0.9;
 }
 
-/* Keep navigation width stable across languages. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
-}

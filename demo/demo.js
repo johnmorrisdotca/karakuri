@@ -11,8 +11,7 @@ const WORDS = {
   en: {
     pageDocs: "Docs",
     pageApi: "API",
-    pitch:
-      "Eight small puzzle games for pointer or keyboard: draw a shield, pull the pins, unscrew the plates, stretch an arm round pegs, slide the blocks, cut the ropes, pour the tubes and choose the tool. Each has levels that step up, and the physics gives the same result in every browser.",
+    pitch: "Eight small puzzle games, each with levels that get harder.",
     name: "Karakuri (からくり) is Japanese for a clever mechanism: a trick, a puzzle box, a wind-up toy.",
     nameLink: "About the name",
     game: "Game",
@@ -29,11 +28,10 @@ const WORDS = {
   },
   ja: {
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
-    pitch:
-      "指、マウス、キーボードで遊べる、小さなパズルゲームが8つ。盾を描く、ピンを抜く、ネジを外す、アームを伸ばす、ブロックをすべらせる、ロープを切る、チューブに注ぐ、道具を選ぶ。どのゲームもレベルが順に難しくなり、物理演算はどのブラウザでも同じ結果になります。",
+    pageApi: "API",
+    pitch: "小さなパズルゲームが8つ。レベルは順に難しくなります。",
     name: "「からくり」は、巧みな仕掛けのこと。仕掛け箱やぜんまいじかけのおもちゃのことです。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     game: "ゲーム",
     level: "レベル",
     keepTitle: "進み具合",
@@ -112,6 +110,7 @@ function button(label, pressed, onClick, testid, title) {
 }
 
 function draw() {
+  document.documentElement.dataset.chosen = `${game}:${levelOf(game)}`;
   gamesBox.replaceChildren(
     ...gameIds.map((id) =>
       button(say(lang(), `game_${wordKey(id)}`), id === game, () => choose(id, levelOf(id)), `game-${id}`),

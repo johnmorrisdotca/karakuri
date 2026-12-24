@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="karakuri.css" />
+  </head>
+  <body>
+    <main>
+      <!-- family:header -->
+      <!--frame:header-->
+      <div class="setup fam-row" data-help-en="Choose a game. Each has its own levels, and your progress in each stays on this device." data-help-ja="ゲームを選びます。ゲームごとにレベルがあり、進み具合はこの端末に残ります。">
+        <span class="fam-label" data-say="game">Game</span>
+        <fieldset class="fam-seg" aria-label="Game" data-say-label="game" id="games" data-testid="games"></fieldset>
+      </div>
+      <div class="setup fam-row" data-help-en="Choose a level. A tick means you have won it. The levels step up, so the last is the hardest." data-help-ja="レベルを選びます。チェックはクリア済みのしるしです。レベルは順に難しくなり、最後がいちばん難しいです。">
+        <span class="fam-label" data-say="level">Level</span>
+        <fieldset class="fam-seg" aria-label="Level" data-say-label="level" id="levels" data-testid="levels"></fieldset>
+      </div>
+      <p class="info" id="rules" data-testid="rules"></p>
+      <div class="table fam-felt" id="board" data-testid="board"></div>
+      <section class="settings" aria-labelledby="look-title">
+        <h2 id="look-title" data-say="keepTitle">Your progress</h2>
+        <p class="fam-fine" data-say="keep"></p>
+      </section>
+      <!-- family:unreviewed -->
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title" data-say="moreTitle">Using it</h2>
+        <p data-say="moreText"></p>
+        <ul class="uses">
+          <li><code>import { mountKarakuri } from "@johnmorrisdotca/karakuri/play";</code></li>
+          <li><code>mountKarakuri(element, { game: "tube-sort", level: 2 })  // a board to play, by touch, mouse or keyboard</code></li>
+          <li><code>mountKarakuri(element, { game: "rope-cut", ui: "board", lang: "ja" })  // the board alone, for a page with its own buttons</code></li>
+          <li><code>&lt;karakuri-board game="grid-escape" level="3"&gt;&lt;/karakuri-board&gt;</code></li>
+          <li><code>import { createWorld, createBody, addBody, stepWorld } from "@johnmorrisdotca/karakuri/physics";  // the physics core on its own</code></li>
+        </ul>
+      </section>
+      <section class="more tag" aria-labelledby="tag-title">
+        <h2 id="tag-title" data-say="tagTitle">As a tag</h2>
+        <p data-say="tagText"></p>
+        <div id="tag" data-testid="tag"></div>
+      </section>
+      <section class="fam-panel card" aria-labelledby="put-title">
+        <h2 id="put-title">Put it in your page</h2>
+        <p id="put-text">Choose a game, then take the code for your page.</p>
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size sizes="320 480 640" size="480" open-href="embed/" docs-href="docs/">
+          <div slot="options" class="embed-options">
+            <div class="fam-row">
+              <span class="fam-label" id="embed-level-label">Level</span>
+              <fieldset class="fam-seg" id="embed-level" aria-labelledby="embed-level-label" data-testid="embed-level"></fieldset>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" id="embed-size-label">Size</span>
+              <fieldset class="fam-seg" id="embed-size" aria-labelledby="embed-size-label" data-testid="embed-size">
+                <button type="button" data-value="320">320</button>
+                <button type="button" data-value="480">480</button>
+                <button type="button" data-value="640">640</button>
+              </fieldset>
+            </div>
+          </div>
+        </kazoku-embed-panel>
+      </section>
+      <!--frame:credits-->
+      <!-- family:footer -->
+    </main>
+    <!-- family:script -->
+    <script type="module" src="page-frame.js"></script>
+    <script type="module" src="demo.js"></script>
+    <script type="module" src="embed-panel.js"></script>
+  </body>
+</html>

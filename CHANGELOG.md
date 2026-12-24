@@ -4,6 +4,12 @@ All notable changes to this package are written here, newest first, in the form 
 
 ## [Unreleased]
 
+### Changed
+
+- The demo has a credit line, a shorter description, and "Put it in your page", which writes the code for any game and level. デモにクレジットを載せ、説明を短くしました。「自分のページに入れる」では、どのゲームのどのレベルでも、コードをコピーできます。
+- Guides for a plain page, Vite and webpack, iframes, frameworks, and TypeScript and Node, each tested against the packed package. 素の HTML、Vite と webpack、iframe、各フレームワーク、TypeScript と Node のガイドを加え、npm に公開する形にまとめたパッケージで動作を確かめています。
+- The embedding and puzzle recipe guides have a Japanese page of their own. 埋め込みと実践例のガイドは、日本語を別のページにしました。
+
 ## [0.4.0] - 2026-12-22
 
 ### Added

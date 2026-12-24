@@ -125,7 +125,7 @@ export const API_CSS = `/* The API reference page: made by scripts/api.mjs. */
 `;
 
 /** The whole page, api.html: the family's header and footer around the reference. `name` is the package's name as written, `icon` its data: URI. */
-export function apiPage({ id, name, icon, api = apiBody() }) {
+export function apiPage({ id, name, icon, header = "", credits = "", api = apiBody() }) {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -137,12 +137,15 @@ export function apiPage({ id, name, icon, api = apiBody() }) {
   <body>
     <main>
       ${familyHeader({ id, links: [{ href: "./", say: "pageBack" }] })}
+      ${header}
       ${api.html}
       ${familyUnreviewed({ id })}
+      ${credits}
       ${familyFooter({ id })}
     </main>
     <script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="page-frame.js"></script>
     <script>familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(API_WORDS)} });</script>
   </body>
 </html>

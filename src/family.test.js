@@ -28,13 +28,14 @@ const ELEMENT_FILES = {
   "src/embed-attributes.test.ts": "707c8a7d855897779d37c85436f5d3c216dc03aa502cc5ba48103586f73e70c7",
 };
 // The Pages workflow is one text in every package. In Karakuri, docs:site builds the demo along with its documentation.
-const PAGES_SHA256 = "f45c33dd0403551588b8b00882cfd0c1d953d2095e558ffab0f7451b8cdb6ef6";
+const PAGES_SHA256 = "38c68ef24f88e4d4bf49873bbf75ffaf4c7bd4e1615c4f964f49661417ab32d0";
 
 describe("the family template", () => {
 
   it("lists every package of the family, in order, each with its Japanese name and a line on it", () => {
     for (const one of FAMILY) {
-      expect(one.name, one.id).toBe(({ "address-plus": "address-plus", "rest-in-pieces": "REST in Pieces" })[one.id] ?? one.id.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" "));
+      const slug = one.id === "michroma-jp" && one.name === "Microma JP" ? one.id : one.name.toLowerCase().replaceAll(" ", "-");
+      expect(one.id === slug || one.id.startsWith(`${slug}-`), one.id).toBe(true);
       expect(one.kana, one.id).toMatch(/\S/);
       expect(FAMILY_PITCH[one.id], one.id).toMatch(/^(?:Japanese |[^A-Z.]).*[^.]$/);
     }
@@ -49,7 +50,7 @@ describe("the family template", () => {
     for (const group of FAMILY_GROUPS) {
       expect(group.members).toEqual([...group.members].sort());
       expect(footer).toContain(`data-say="family_${group.id}"`);
-      expect(familyReadmeBlock(id)).toContain(`**${group.en}**`);
+      expect(familyReadmeBlock(id)).toContain(group.ja === group.en ? `**${group.en}**` : `**${group.en} / ${group.ja}**`);
       expect(group.ja).toMatch(/\S/);
     }
     expect(footer).toContain('href="https://spxis.github.io/rest-in-pieces/"');

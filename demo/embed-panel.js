@@ -11,14 +11,12 @@ const WORDS = {
     text: "Choose a game, then take the code for your page.",
     level: "Level",
     size: "Size",
-    credit: "Karakuri is open source under the MIT licence.",
   },
   ja: {
     title: "自分のページに入れる",
     text: "ゲームを選ぶと、ページ用のコードをコピーできます。",
     level: "レベル",
     size: "サイズ",
-    credit: "Karakuri は MIT ライセンスのオープンソースです。",
   },
 };
 
@@ -100,7 +98,6 @@ for (const button of sizes.querySelectorAll("button"))
   });
 panel.generate = ({ kind, size, preview: picture }) => snippet(kind, { ...now(), size }, picture ? "" : undefined);
 panel.preview = ({ kind }) => (kind === "iframe" ? undefined : preview());
-panel.credits = () => WORDS[lang()].credit;
 new MutationObserver(() => {
   follow();
   refresh();

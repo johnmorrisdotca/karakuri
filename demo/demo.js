@@ -20,10 +20,13 @@ const WORDS = {
     keep: "The levels you win, and the game and level you were on, stay on this device.",
     moreTitle: "Using it",
     moreText:
-      "The board above is the package itself: the rules, the physics, the drawing and every level. Each line below is all it takes.",
+      "The board in Play is the package itself: the rules, the physics, the drawing and every level. Each line below is all it takes.",
     tagTitle: "As a tag",
     tagText: "The same player in one element, with no framework: Tube Sort, level 2.",
-    foot: "Every level can be won, and the tests play each one to a win by finger and by mouse in Chromium and WebKit. Your progress stays on this device.",
+    fullPlayer: "a board to play, by touch, mouse or keyboard",
+    boardOnly: "the board alone, for a page with its own buttons",
+    physicsOnly: "the physics core on its own",
+    foot: "Every level can be won. The tests play each one to a win by touch and by mouse.",
     won: "won",
   },
   ja: {
@@ -38,10 +41,13 @@ const WORDS = {
     keep: "クリアしたレベルと、最後に遊んだゲームとレベルは、この端末に残ります。",
     moreTitle: "使い方",
     moreText:
-      "上の盤面は、このパッケージそのもの（ルール、物理演算、描き方、すべてのレベル）で動いています。下の各行がそれぞれ必要なコードのすべてです。",
+      "「遊ぶ」の盤面は、このパッケージそのもの（ルール、物理演算、描き方、すべてのレベル）で動いています。下の各行がそれぞれ必要なコードのすべてです。",
     tagTitle: "タグとして",
     tagText: "同じプレーヤーを、フレームワークなしの一つの要素で。チューブ仕分けのレベル2です。",
-    foot: "どのレベルもクリアできることを、テストが指とマウスでChromiumとWebKitの両方で確かめています。進み具合はこの端末に残ります。",
+    fullPlayer: "タッチ、マウス、キーボードで遊べる盤面",
+    boardOnly: "ページに独自のボタンを置くときは、盤面だけを表示",
+    physicsOnly: "物理演算だけを使う場合",
+    foot: "どのレベルもクリアできます。テストでは、指でもマウスでも全レベルをクリアできることを確かめています。",
     won: "クリア済み",
   },
 };
@@ -86,8 +92,8 @@ const language = familyLanguage({
   id: "karakuri",
   words: WORDS,
   onChange: () => {
-    docsLink();
     draw();
+    showRules();
   },
 });
 const lang = () => language.lang;
@@ -107,6 +113,28 @@ function button(label, pressed, onClick, testid, title) {
   if (title) b.title = title;
   b.addEventListener("click", onClick);
   return b;
+}
+
+function showRules() {
+  document.getElementById("keyboard-help").textContent = say(lang(), "keyboardHelp");
+  const list = document.getElementById("game-rules");
+  list.replaceChildren();
+  for (const id of KARAKURI_GAME_IDS) {
+    const entry = document.createElement("div");
+    const name = document.createElement("dt");
+    const rules = document.createElement("dd");
+    name.textContent = say(lang(), `game_${wordKey(id)}`);
+    rules.textContent = say(lang(), `rules_${wordKey(id)}`);
+    entry.append(name, rules);
+    list.append(entry);
+  }
+}
+
+function styleControls() {
+  for (const button of boardBox.querySelectorAll(".kk-button")) {
+    button.classList.replace("kk-button", "fam-button");
+    if (button.dataset.main === "true") button.dataset.primary = "true";
+  }
 }
 
 function draw() {
@@ -132,6 +160,7 @@ function draw() {
   );
   rulesLine.textContent = say(lang(), `rules_${wordKey(game)}`);
   mount?.setLang(lang());
+  styleControls();
 }
 
 function choose(id, n) {
@@ -148,7 +177,10 @@ function start() {
     level: levelOf(game),
     lang: lang(),
     clock: manual ? "manual" : "real",
+    // On a desk the board and its controls fit under the family header; on a phone the board takes the full width.
+    room: () => Math.max(200, window.innerHeight - (window.innerWidth >= 880 ? boardBox.offsetTop : 0) - 150),
     onStatus: ({ level, status }) => {
+      styleControls();
       if (level !== levelOf(game)) {
         levels[game] = level;
         draw();
@@ -161,12 +193,6 @@ function start() {
   draw();
 }
 
+showRules();
 start();
 tagBox.innerHTML = '<karakuri-board game="tube-sort" level="2"></karakuri-board>';
-
-function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
-}
-docsLink();

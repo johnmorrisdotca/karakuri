@@ -5,9 +5,14 @@ import { at, open, serve } from "./demo.mjs";
 
 test("the embed panel follows the chosen game and level, and writes their code", async ({ page }) => {
   const errors = await open(page, "?game=grid-escape&level=3&lang=en");
+  const tabs = page.locator("[data-family-tabs]");
+  const use = tabs.getByRole("tab", { name: "Use it", exact: true });
+  await use.click();
   const panel = page.locator(at("embed-panel"));
   await expect(panel.locator("pre").first()).toContainText('game="grid-escape" level="3"');
+  await tabs.getByRole("tab", { name: "Play", exact: true }).click();
   await page.locator(at("game-tube-sort")).click();
+  await use.click();
   await expect(panel.locator("pre").first()).toContainText('game="tube-sort"');
   await page.locator(`${at("embed-level")} button[data-value="5"]`).click();
   await expect(panel.locator("pre").first()).toContainText('level="5"');

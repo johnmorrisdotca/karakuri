@@ -4,11 +4,14 @@ All notable changes to this package are written here, newest first, in the form 
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-28
+
 ### Changed
 
 - The demo has a credit line, a shorter description, and "Put it in your page", which writes the code for any game and level. デモにクレジットを載せ、説明を短くしました。「自分のページに入れる」では、どのゲームのどのレベルでも、コードをコピーできます。
 - Guides for a plain page, Vite and webpack, iframes, frameworks, and TypeScript and Node, each tested against the packed package. 素の HTML、Vite と webpack、iframe、各フレームワーク、TypeScript と Node のガイドを加え、npm に公開する形にまとめたパッケージで動作を確かめています。
 - The embedding and puzzle recipe guides have a Japanese page of their own. 埋め込みと実践例のガイドは、日本語を別のページにしました。
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
 
 ## [0.4.0] - 2026-12-22
 
@@ -112,7 +115,8 @@ Nothing that was exported has changed.
 - **Save the Character**: draw one line to shelter the character, let go, and the line falls on the package's physics while bees fly at him and rocks fall; keep him safe for three seconds. Five levels (bees along the ground, rocks, a narrow ledge, a pit, a small ledge with no floor), each with a recorded winning line chosen so that its neighbours also win, and a recorded loss.
 - **Choice Story**: four small stories of three stages each (a rainy walk, a night in a cave, a snow day, treasure island), two tools to choose from at each stage, one of which helps. The right tool plays a little animation and moves on; the wrong one plays a harmless slapstick failure, says why in plain words, and the stage is tried again. Every word and every tool name is in English and Japanese, and a test refuses a failure that harms anyone.
 
-[Unreleased]: https://github.com/johnmorrisdotca/karakuri/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/karakuri/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/johnmorrisdotca/karakuri/compare/v0.4.0...v0.4.1
 [0.3.0]: https://github.com/johnmorrisdotca/karakuri/compare/v0.2.1...v0.3.0
 [0.2.0]: https://github.com/johnmorrisdotca/karakuri/compare/v0.1.2...v0.2.0
 [0.1.1]: https://github.com/johnmorrisdotca/karakuri/compare/v0.1.0...v0.1.1

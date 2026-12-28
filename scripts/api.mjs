@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 import ts from "typescript";
 
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_SCRIPT, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -98,9 +98,10 @@ export function apiBody(api = apiOf()) {
 }
 
 /** The reference page's own words, in both languages, under the names the family's header and footer ask for. */
+const { name: nameLine } = JSON.parse(readFileSync(join(root, "docs/site.json"), "utf8"));
 export const API_WORDS = {
-  en: { pitch: "Every export of every entry point, with its signature and its doc comment. Made from the source when the site is built, so it cannot fall behind the code.", name: "", nameLink: "About the name", foot: "Made from the package's own source.", pageBack: "Demo" },
-  ja: { pitch: "すべてのエントリーポイントのすべてのエクスポートを、シグネチャとドキュメントコメント付きで一覧にしています。サイトをビルドするときにソースから作るので、コードとずれることはありません。", name: "", nameLink: "名前について", foot: "パッケージ自身のソースから作っています。", pageBack: "デモ" },
+  en: { pitch: "Every export of every entry point, with its signature and its doc comment. Made from the source when the site is built, so it cannot fall behind the code.", name: nameLine.en, nameLink: "About the name", foot: "Made from the package's own source.", pageBack: "Demo" },
+  ja: { pitch: "すべてのエントリーポイントのすべてのエクスポートを、シグネチャとドキュメントコメント付きで一覧にしています。サイトをビルドするときにソースから作るので、コードとずれることはありません。", name: nameLine.ja, nameLink: "名前について", foot: "パッケージ自身のソースから作っています。", pageBack: "デモ" },
 };
 
 /** The words the demo's own header link to this page needs, for the page that links to it: `pageApi`. */
@@ -124,8 +125,18 @@ export const API_CSS = `/* The API reference page: made by scripts/api.mjs. */
 .api-entry pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 `;
 
+export function apiHeader(id) {
+  return familyHeader({ id, links: [{ href: "./", say: "pageBack" }] });
+}
+
+export function apiScripts(id) {
+  return `<script>${FAMILY_SCRIPT}</script>
+    <script type="module" src="kazoku-parts.js"></script>
+    <script>familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(API_WORDS)} });</script>`;
+}
+
 /** The whole page, api.html: the family's header and footer around the reference. `name` is the package's name as written, `icon` its data: URI. */
-export function apiPage({ id, name, icon, header = "", credits = "", api = apiBody() }) {
+export function apiPage({ id, name, icon, footer, api = apiBody() }) {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -136,17 +147,12 @@ export function apiPage({ id, name, icon, header = "", credits = "", api = apiBo
   </head>
   <body>
     <main>
-      ${familyHeader({ id, links: [{ href: "./", say: "pageBack" }] })}
-      ${header}
+      ${apiHeader(id)}
       ${api.html}
       ${familyUnreviewed({ id })}
-      ${credits}
-      ${familyFooter({ id })}
+      ${footer}
     </main>
-    <script>${FAMILY_SCRIPT}</script>
-    <script type="module" src="kazoku-parts.js"></script>
-    <script type="module" src="page-frame.js"></script>
-    <script>familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(API_WORDS)} });</script>
+    ${apiScripts(id)}
   </body>
 </html>
 `;

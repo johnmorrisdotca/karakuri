@@ -46,10 +46,17 @@ describe("the family template", () => {
   it("groups every member once and renders the same headings in the footer and README", () => {
     expect(FAMILY_GROUPS.flatMap((group) => group.members)).toEqual(FAMILY.map((one) => one.id));
     expect(new Set(FAMILY.map((one) => one.id)).size).toBe(FAMILY.length);
-    const footer = familyFooter({ id });
+    const { credits } = JSON.parse(read("docs/site.json"));
+    const footer = familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href });
+    expect(footer).toContain(credits.en);
+    expect(footer).toContain(credits.ja);
+    expect(footer).toContain(credits.href);
     for (const group of FAMILY_GROUPS) {
       expect(group.members).toEqual([...group.members].sort());
-      expect(footer).toContain(`data-say="family_${group.id}"`);
+      const heading = group.en === group.ja
+        ? `<b>${group.en}</b>`
+        : `<b data-text-en="${group.en}" data-text-ja="${group.ja}">${group.en}</b>`;
+      expect(footer).toContain(heading);
       expect(familyReadmeBlock(id)).toContain(group.ja === group.en ? `**${group.en}**` : `**${group.en} / ${group.ja}**`);
       expect(group.ja).toMatch(/\S/);
     }
@@ -60,7 +67,8 @@ describe("the family template", () => {
   });
 
   it("is what this package's footer reads: the demo site names the family through it", () => {
-    expect(read("scripts/site.mjs")).toContain("familyFooter(");
+    expect(read("scripts/page.mjs")).toContain("familyFooter(");
+    expect(read("scripts/site.mjs")).toContain('import { cards, footer, id } from "./page.mjs"');
   });
 });
 

@@ -1,9 +1,18 @@
 /* Karakuri's own look, after family.css: the choosers, and the game on its table. */
-:root {
-  --intro-room: 3.5rem;
-  --intro-room-wide: 4rem;
+#play:not([hidden]) {
+  display: grid;
+  gap: 24px;
+  align-items: start;
 }
-.setup {
+@media (min-width: 880px) {
+  #play {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+.controls {
+  min-width: 0;
+}
+.setup + .setup {
   margin-top: 10px;
 }
 .setup .fam-seg {
@@ -21,13 +30,11 @@
 
 /* The game on its table: the player on the family's felt, its bar and buttons in the felt's ink. */
 #board {
-  margin: 8px auto 0;
+  margin: 0 auto;
+  width: 100%;
   max-width: min(100%, 620px);
   padding: 14px 14px 10px;
   min-width: 0;
-}
-#board .karakuri {
-  --kk-ink: #2b2a28;
 }
 #board .kk-bar {
   color: var(--felt-ink);
@@ -36,24 +43,13 @@
   color: var(--felt-ink);
   opacity: 0.85;
 }
-#board .kk-button {
-  color: var(--felt-ink);
-  border-color: rgba(255, 255, 255, 0.45);
-}
-#board .kk-button[data-main="true"] {
-  background: var(--felt-ink);
-  color: var(--felt-deep);
-}
-#board .kk-card .kk-button {
-  color: var(--kk-ink);
-  border-color: var(--kk-accent);
-}
-#board .kk-card .kk-button[data-main="true"] {
-  background: var(--kk-accent);
-  color: var(--kk-paper);
+#board .kk-foot .fam-button {
+  padding-inline: 10px;
 }
 #board .kk-card {
   color: var(--kk-ink);
+  --felt-ink: var(--kk-ink);
+  --felt-deep: var(--kk-board);
 }
 .settings {
   margin-top: 22px;
@@ -64,12 +60,15 @@
   margin: 12px 0 0;
   font-size: 1.05rem;
 }
-.uses {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+#keyboard-help {
+  margin-bottom: 24px;
+}
+#use .fam-panel {
+  margin-top: 24px;
+}
+.embed-options {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 .uses code {
   font-family: var(--mono);
@@ -79,7 +78,7 @@
 .more .uses {
   grid-template-columns: 1fr;
 }
-.tag #tag {
+#tag {
   max-width: 420px;
 }
 @media (max-width: 520px) {

@@ -8,17 +8,17 @@ import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
   familyEmbedBuilder,
-  familyFooter,
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
+import { cards, footer, id } from "./page.mjs";
 
-const id = "karakuri";
 const ALT =
   "Karakuri: three of its puzzle boards, Pin Rescue with water running onto lava, Tube Sort's coloured blocks and Nuts and Bolts' screwed plates.";
 const ICON =
@@ -31,13 +31,6 @@ const headerOf = (what, whatJa, description, descriptionJa) =>
     en: { name: names.name, what, description },
     ja: { name: names.nameJa, what: whatJa, description: descriptionJa },
   });
-const credits = pageCreditsHtml(
-  {
-    en: ["The rules, the physics, the drawing and the levels are the Karakuri package's own (MIT)."],
-    ja: ["ルール、物理演算、盤の描画、レベルには、Karakuri パッケージ（MIT）を使っています。"],
-  },
-  { href: "https://github.com/johnmorrisdotca/karakuri/blob/main/LICENSE" },
-);
 const scripts = `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`;
 const links = [
   { href: "docs/index.html", say: "pageDocs" },
@@ -46,7 +39,7 @@ const links = [
 const parts = {
   header: familyHeader({ id, links }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: scripts,
 };
 const head = `${familyHead({
@@ -60,50 +53,19 @@ const head = `${familyHead({
 })}
     ${thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT })}
     <link rel="icon" href="${ICON}" />`;
-const page = readFileSync("demo/index.html", "utf8")
-  .replace("<!--family:head-->", () => head)
-  .replace("<!--frame:header-->", () =>
-    headerOf(
-      "Puzzle games",
-      "パズルゲーム",
-      "Eight puzzle games to play in your browser.",
-      "8つのパズルゲームを、ブラウザーで遊べます。",
-    ),
-  )
-  .replace("<!--frame:credits-->", () => credits)
-  .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => parts[key]);
+const page = withFamilyTabs(
+  readFileSync("demo/index.html", "utf8")
+    .replace("<!--family:head-->", () => head)
+    .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => parts[key]),
+  { id, cards, api: "api.html" },
+);
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 cpSync("dist", "site/dist", { recursive: true });
 // The docs builder also uses this sheet. Keep the light muted ink legible on the family page.
-appendFileSync(
-  copyFamilyCss("site"),
-  `
-:root { --muted: #62665f; }
-kazoku-page-header { margin-bottom: 12px; }
-header .intro { flex: 1 1 0; min-height: 5.25rem; }
-@media (max-width: 1279px) { header .intro { min-height: 6.5rem; } }
-@media (max-width: 999px) { header .intro { flex-basis: 100%; min-height: 5.75rem; } }
-@media (max-width: 699px) { header .intro { min-height: 6.5rem; } }
-@media (max-width: 599px) { header .intro { min-height: 8rem; } }
-@media (max-width: 480px) { header nav a { padding: 0 2px; } header kazoku-menu.fam-menu::part(opener) { padding: 0 8px; } }
-@media (max-width: 359px) {
-  header .intro { min-height: 9.5rem; }
-  header nav { gap: 2px; }
-  header nav a { font-size: 0.8rem; }
-  header kazoku-menu.fam-menu::part(opener) { padding: 0 6px; }
-}
-header .name a { white-space: nowrap; }
-.card { margin-top: 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
-.card h2 { font-size: 1.05rem; }
-.card p { color: var(--muted); font-size: 0.9rem; }
-.card ~ kazoku-page-credits { display: block; margin-top: 24px; }
-.embed-options { display: grid; gap: 8px; }
-.embed-options fieldset, .setup fieldset { min-inline-size: 0; margin: 0; }
-`,
-);
+appendFileSync(copyFamilyCss("site"), "\n:root { --muted: #62665f; }\n");
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
@@ -115,13 +77,7 @@ writeFileSync(
     id,
     name: "Karakuri",
     icon: ICON,
-    header: headerOf(
-      "API reference",
-      "API リファレンス（英語）",
-      "Every export of the Karakuri package, with its signature and its documentation.",
-      "Karakuri パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
-    ),
-    credits,
+    footer,
   }),
 );
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
@@ -138,7 +94,7 @@ const builderParts = {
   }),
   builderHeader: familyHeader({ id, links: [{ href: "./", say: "toGallery" }, ...links] }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: scripts,
 };
 writeFileSync(
@@ -152,7 +108,7 @@ writeFileSync(
         "ゲームとレベルを選んで、埋め込み用のコードをコピーできます。",
       ),
     )
-    .replace("<!--frame:credits-->", () => credits)
+    .replace("<!--frame:credits-->", "")
     .replace("<!--family:head-->", () => builderParts.head)
     .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => builderParts[key]),
 );

@@ -11,6 +11,7 @@ const TYPES = {
   ".css": "text/css",
   ".json": "application/json",
   ".svg": "image/svg+xml",
+  ".webp": "image/webp",
 };
 
 /** Serve `site/` at the configured base URL. */

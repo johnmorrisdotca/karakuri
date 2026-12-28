@@ -8,39 +8,45 @@
   <body>
     <main>
       <!-- family:header -->
-      <!--frame:header-->
-      <div class="setup fam-row" data-help-en="Choose a game. Each has its own levels, and your progress in each stays on this device." data-help-ja="ゲームを選びます。ゲームごとにレベルがあり、進み具合はこの端末に残ります。">
-        <span class="fam-label" data-say="game">Game</span>
-        <fieldset class="fam-seg" aria-label="Game" data-say-label="game" id="games" data-testid="games"></fieldset>
+      <!--family:tabs-->
+      <!--tab:play-->
+      <div class="fam-felt" id="board" data-testid="board"></div>
+      <div class="controls">
+        <div class="setup fam-row" data-help-en="Choose a game. Each has its own levels, and your progress in each stays on this device." data-help-ja="ゲームを選びます。ゲームごとにレベルがあり、進み具合はこの端末に残ります。">
+          <span class="fam-label" data-say="game">Game</span>
+          <fieldset class="fam-seg" aria-label="Game" data-say-label="game" id="games" data-testid="games"></fieldset>
+        </div>
+        <div class="setup fam-row" data-help-en="Choose a level. A tick means you have won it. The levels step up, so the last is the hardest." data-help-ja="レベルを選びます。チェックはクリア済みのしるしです。レベルは順に難しくなり、最後がいちばん難しいです。">
+          <span class="fam-label" data-say="level">Level</span>
+          <fieldset class="fam-seg" aria-label="Level" data-say-label="level" id="levels" data-testid="levels"></fieldset>
+        </div>
+        <p class="info" id="rules" data-testid="rules"></p>
+        <section class="settings" aria-labelledby="look-title">
+          <h2 id="look-title" data-say="keepTitle">Your progress</h2>
+          <p class="fam-fine" data-say="keep"></p>
+        </section>
       </div>
-      <div class="setup fam-row" data-help-en="Choose a level. A tick means you have won it. The levels step up, so the last is the hardest." data-help-ja="レベルを選びます。チェックはクリア済みのしるしです。レベルは順に難しくなり、最後がいちばん難しいです。">
-        <span class="fam-label" data-say="level">Level</span>
-        <fieldset class="fam-seg" aria-label="Level" data-say-label="level" id="levels" data-testid="levels"></fieldset>
-      </div>
-      <p class="info" id="rules" data-testid="rules"></p>
-      <div class="table fam-felt" id="board" data-testid="board"></div>
-      <section class="settings" aria-labelledby="look-title">
-        <h2 id="look-title" data-say="keepTitle">Your progress</h2>
-        <p class="fam-fine" data-say="keep"></p>
-      </section>
-      <!-- family:unreviewed -->
+      <!--tab:how-->
+      <p id="keyboard-help"></p>
+      <dl class="fam-facts" id="game-rules"></dl>
+      <!--tab:use-->
       <section class="more" aria-labelledby="more-title">
         <h2 id="more-title" data-say="moreTitle">Using it</h2>
         <p data-say="moreText"></p>
         <ul class="uses">
           <li><code>import { mountKarakuri } from "@johnmorrisdotca/karakuri/play";</code></li>
-          <li><code>mountKarakuri(element, { game: "tube-sort", level: 2 })  // a board to play, by touch, mouse or keyboard</code></li>
-          <li><code>mountKarakuri(element, { game: "rope-cut", ui: "board", lang: "ja" })  // the board alone, for a page with its own buttons</code></li>
+          <li><code>mountKarakuri(element, { game: "tube-sort", level: 2 })  // <span data-say="fullPlayer"></span></code></li>
+          <li><code>mountKarakuri(element, { game: "rope-cut", ui: "board", lang: "ja" })  // <span data-say="boardOnly"></span></code></li>
           <li><code>&lt;karakuri-board game="grid-escape" level="3"&gt;&lt;/karakuri-board&gt;</code></li>
-          <li><code>import { createWorld, createBody, addBody, stepWorld } from "@johnmorrisdotca/karakuri/physics";  // the physics core on its own</code></li>
+          <li><code>import { createWorld, createBody, addBody, stepWorld } from "@johnmorrisdotca/karakuri/physics";  // <span data-say="physicsOnly"></span></code></li>
         </ul>
       </section>
-      <section class="more tag" aria-labelledby="tag-title">
+      <section class="more" aria-labelledby="tag-title">
         <h2 id="tag-title" data-say="tagTitle">As a tag</h2>
         <p data-say="tagText"></p>
         <div id="tag" data-testid="tag"></div>
       </section>
-      <section class="fam-panel card" aria-labelledby="put-title">
+      <section class="fam-panel" aria-labelledby="put-title">
         <h2 id="put-title">Put it in your page</h2>
         <p id="put-text">Choose a game, then take the code for your page.</p>
         <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size sizes="320 480 640" size="480" open-href="embed/" docs-href="docs/">
@@ -60,11 +66,11 @@
           </div>
         </kazoku-embed-panel>
       </section>
-      <!--frame:credits-->
+      <!--/family:tabs-->
+      <!-- family:unreviewed -->
       <!-- family:footer -->
     </main>
     <!-- family:script -->
-    <script type="module" src="page-frame.js"></script>
     <script type="module" src="demo.js"></script>
     <script type="module" src="embed-panel.js"></script>
   </body>

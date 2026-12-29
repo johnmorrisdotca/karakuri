@@ -100,13 +100,46 @@ test("an invalid keyboard step clears the code until the step is fixed", async (
   await page.goto("/builder.html?lang=en");
   const panel = page.getByTestId("bld-embed");
   const step = panel.locator("#opt-keyboard-step");
-  await step.fill("1.5");
+  const copy = panel.locator('[part="copy"]');
+  await expect(copy).toBeEnabled();
+  await expect(panel.locator('[part="code"]')).not.toHaveText("");
+  const copied = await step.evaluate((input) => {
+    const writes = [];
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text) => writes.push(text) },
+    });
+    // Keep the input and click in one turn so the typing timer cannot run first.
+    input.value = "1.5";
+    input.dispatchEvent(new globalThis.Event("input", { bubbles: true }));
+    input.closest("#bld-embed").shadowRoot.querySelector('[part="copy"]').click();
+    return writes;
+  });
+  expect(copied).toEqual([]);
   await expect(page.getByTestId("bld-note")).toHaveText("Choose a whole keyboard step from 1 to 100.");
   await expect(panel.locator('[part="code"]')).toHaveText("");
-  await expect(panel.locator('[part="copy"]')).toBeDisabled();
+  await expect(copy).toBeDisabled();
+  await expect(panel.locator('[part="open"]')).toBeHidden();
   await step.fill("2");
   await expect(panel.locator('[part="code"]')).toContainText('keyboard-step="2"');
-  await expect(panel.locator('[part="copy"]')).toBeEnabled();
+  await expect(copy).toBeEnabled();
+  await expect(panel.locator('[part="open"]')).toBeVisible();
+});
+
+test("the embed link disappears for an invalid level and returns with the corrected level", async ({ page }) => {
+  await serve(page);
+  await page.goto("/builder.html?lang=en");
+  const panel = page.getByTestId("bld-embed");
+  const open = panel.locator('[part="open"]');
+  const level = panel.locator("#opt-level");
+  await panel.locator("#opt-game").selectOption("grid-escape");
+  await expect(open).toBeVisible();
+  await level.fill("1.5");
+  await expect(page.getByTestId("bld-note")).toHaveText("Choose a level that belongs to this game.");
+  await expect(open).toBeHidden();
+  await expect(open).not.toHaveAttribute("href");
+  await level.fill("3");
+  await expect(open).toHaveAttribute("href", "embed/?game=grid-escape&level=3&size=medium&lang=en");
+  await expect(open).toBeVisible();
 });
 
 test("the shared builder covers game options and every host format in Japanese", async ({ page }) => {
@@ -129,6 +162,10 @@ test("the shared builder covers game options and every host format in Japanese",
     await expect(tab).toHaveAttribute("aria-selected", "true");
     await expect(panel.locator('[part="code"]')).not.toHaveText("");
   }
+  await panel.locator('#opt-lang [data-value=""]').click();
+  const href = "embed/?game=tube-sort&level=1&size=medium&lang=ja";
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", href);
+  await expect(panel.locator('[part="code"]')).toContainText(href);
   expect(errors).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth)).toBe(true);
 });

@@ -168,6 +168,7 @@ function problem(settings) {
   return null;
 }
 const panel = globalThis.document.getElementById("bld-embed");
+const copy = panel.shadowRoot.querySelector('[part="copy"]');
 const docsHref = (lang) => (lang === "ja" ? "docs/ja/" : "docs/");
 let mounted;
 const page = globalThis.familyLanguage({
@@ -210,10 +211,14 @@ const builder = familyEmbedBuilder({
         ),
     },
   },
-  code: ({ maker, format, settings }) => {
-    if (problem(settings) !== null) return null;
+  code: ({ maker, format, settings, embedAddress }) => {
+    const invalid = problem(settings) !== null;
+    const embedSettings = settings.lang === undefined ? { ...settings, lang: page.lang } : settings;
+    copy.disabled = invalid;
+    panel.openHref = invalid ? "" : embedAddress(options, embedSettings, maker);
+    if (invalid) return null;
     if ((format === "iframe" || format === "url") && settings.lang === undefined)
-      return builder.codeFor(maker, format, options, { ...settings, lang: page.lang });
+      return builder.codeFor(maker, format, options, embedSettings);
     return undefined;
   },
 });
@@ -224,7 +229,6 @@ mounted = builder.mount({
   initial: { board: { game: "tube-sort", level: 1, size: "medium", lang: page.lang } },
   renderPreview: ({ stage, attrs, settings, note, say }) => {
     const error = problem(settings);
-    panel.shadowRoot.querySelector('[part="copy"]').disabled = error !== null;
     if (error !== null) {
       note.textContent = say(error);
       return {
@@ -251,3 +255,11 @@ mounted = builder.mount({
     };
   },
 });
+// The builder flushes pending input first. Disabling Copy mid-click leaves that click in flight.
+panel.addEventListener(
+  "click",
+  (event) => {
+    if (!panel.code && event.composedPath().includes(copy)) event.stopPropagation();
+  },
+  true,
+);

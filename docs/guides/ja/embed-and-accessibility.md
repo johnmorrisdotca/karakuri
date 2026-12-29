@@ -34,7 +34,11 @@ board.destroy();
 
 ## 埋め込みビルダーとホスト側の設定
 
-[パズルの埋め込みを作る](https://johnmorrisdotca.github.io/karakuri/builder.html)ページでは、レベルをプレビューして、要素、iframe、モジュール、React 19、Vue、Svelte、Angular、HTML、URL の形式でコードをコピーできます。ストレージは読み取りません。`size` は小・中・大（320・480・640px）から選べます。必要に応じてピクセル単位の `width`、端末に合わせる・ライト・ダークの `theme`、読み上げ用の `label`、`controls` を指定できます。既存の `ui` も引き続き full/board を指定する別名として使えます。`keyboard` は初期状態でオンです。`keyboard-step` で矢印キーの移動量を指定できます（初期値はゲーム内の10単位で、Shift を押すと常に1単位です）。
+[パズルの埋め込みを作る](https://johnmorrisdotca.github.io/karakuri/builder.html?lang=ja)ページでは、プレビューで選んだレベルを遊べます。カスタム要素、iframe、ESモジュール、React 19、Vue、Svelte、Angular、HTML、iframe URL から選んで、**コードをコピー**を押します。**このレベルへのリンクをコピー**で、設定と選んだタブをリンクに入れます。**最初からやり直す**で設定を元に戻します。
+
+**埋め込みページを開く**を押すと、選んだパズルが新しいタブで開きます。ガイドへのリンクとゲームのクレジットもあります。ゲームはストレージを読み取りません。
+
+`size` は小・中・大（320・480・640px）から選べます。必要に応じてピクセル単位の `width`、端末に合わせる・ライト・ダークの `theme`、読み上げ用の `label`、`controls` を指定できます。既存の `ui` も引き続き full/board を指定する別名として使えます。`keyboard` は初期状態でオンです。`keyboard-step` で矢印キーの移動量を指定できます（初期値はゲーム内の10単位で、Shift を押すと常に1単位です）。
 
 すべての属性は対応するプロパティに反映されます（ハイフン付きの名前には `keyboardStep` が対応します）。`mount`、`restart()`、`setLevel()` は引き続き使えます。`options` には、標準のマウント設定すべてと、コールバック、盤に使える高さを返す関数、ゲームに合ったホスト側の `controller` を渡せます。表示や時計の設定を変えても、標準のコントローラーと進行状況は保たれます。`defineBoard` には独自のタグ名を渡せます。サーバーでは何もせず、安全に呼び出せます。SDK の `MountOptions` に `controller`、`keyboard`、`keyboardStep` が加わりました。`karakuri-status` の `detail` はそのままで、イベントはシャドウルートを越えて伝わるようになりました。`karakuri-change`、`karakuri-load`、`karakuri-error` も使えます。[埋め込みガイド（英語）](../../embeds.md)をご覧ください。
 

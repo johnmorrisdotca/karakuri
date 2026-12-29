@@ -38,7 +38,11 @@ Everything that thinks about a level is a pure function on plain state in its ow
 
 ## Embed builder and host options
 
-[Build a puzzle-game embed](https://johnmorrisdotca.github.io/karakuri/builder.html), preview a level and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. It reads no storage. `size` is small/medium/large (320/480/640px), with optional pixel `width`, device/light/dark `theme`, spoken `label` and `controls`. The existing `ui` remains a full/board alias. `keyboard` defaults on; `keyboard-step` sets arrow movement (10 game units by default, with Shift always one).
+[Build a puzzle-game embed](https://johnmorrisdotca.github.io/karakuri/builder.html) and play the level in the preview. Choose Custom element, iframe, ES module, React 19, Vue, Svelte, Angular, Plain HTML or iframe URL, then select **Copy code**. **Copy a link to this level** saves the settings and selected tab in the link. **Start again** resets the settings.
+
+**Open the embed page** shows the chosen puzzle in a new tab. The panel also links to the guides and shows the game's credit. The game reads no storage.
+
+`size` is small/medium/large (320/480/640px), with optional pixel `width`, device/light/dark `theme`, spoken `label` and `controls`. The existing `ui` remains a full/board alias. `keyboard` defaults on; `keyboard-step` sets arrow movement (10 game units by default, with Shift always one).
 
 Every attribute reflects to a property (`keyboardStep` for the hyphenated name). `mount`, `restart()` and `setLevel()` remain; `options` accepts all native mounted choices, callbacks, a room function and a matching host `controller`. Presentation/clock changes preserve the native controller and progress. `defineBoard` accepts custom tags and safely does nothing on a server. The SDK adds `controller`, `keyboard` and `keyboardStep` to `MountOptions`; `karakuri-status` keeps its detail, now bubbling across shadow roots, with `karakuri-change`, `karakuri-load` and `karakuri-error` available too. See [the embed guide](../embeds.md).
 

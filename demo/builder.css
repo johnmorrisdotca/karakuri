@@ -48,10 +48,10 @@
   width: 100%;
   max-width: 100%;
 }
-.family-bld-code {
-  margin-top: 24px;
+#bld-embed::part(tabs) {
+  flex-wrap: wrap;
 }
-.family-bld-code pre {
+#bld-embed::part(code) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -59,13 +59,6 @@
   .family-bld-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.family-bld-code .fam-tabs {
-  flex-wrap: wrap;
-}
-.family-bld-code .fam-tabs button {
-  min-width: 90px;
 }
 
 .family-bld-stage karakuri-board {

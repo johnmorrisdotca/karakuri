@@ -4,6 +4,10 @@ All notable changes to this package are written here, newest first, in the form 
 
 ## [Unreleased]
 
+### Changed
+
+- The puzzle embed builder now shows the code, copy buttons, preview link, guide and credit together. / パズルの埋め込みページで、コード、コピー用のボタン、プレビューへのリンク、ガイド、クレジットをひとまとめにしました。
+
 ## [0.4.1] - 2026-12-28
 
 ### Changed

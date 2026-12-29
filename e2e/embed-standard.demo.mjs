@@ -22,6 +22,93 @@ const moveCursor = async (canvas, x, y) =>
     },
     { x, y },
   );
+test("the builder keeps the playable preview, eleven settings, nine tabs and three actions", async ({ page }) => {
+  await serve(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text) => {
+          globalThis.copied = text;
+        },
+      },
+    });
+  });
+  await page.goto("/builder.html?lang=en");
+  const panel = page.getByTestId("bld-embed");
+  const code = panel.locator('[part="code"]');
+  await expect(page.locator("#bld-stage canvas")).toHaveCount(1);
+  await expect(panel.locator('[part="preview"]')).toBeHidden();
+  await expect(panel.locator('[part="size"]')).toBeHidden();
+  await expect(panel.locator("#opt-game option")).toHaveCount(8);
+  const settings = panel.locator("[data-option]");
+  await expect(settings).toHaveCount(11);
+  expect(await settings.evaluateAll((rows) => rows.map((row) => row.dataset.option))).toEqual([
+    "game",
+    "level",
+    "clock",
+    "controls",
+    "keyboard",
+    "keyboard-step",
+    "size",
+    "width",
+    "theme",
+    "lang",
+    "label",
+  ]);
+  await expect(panel.locator("#opt-size button")).toHaveText(["small", "medium", "large"]);
+  await expect(panel.getByRole("tab")).toHaveText([
+    "Custom element",
+    "iframe",
+    "ES module",
+    "React 19",
+    "Vue",
+    "Svelte",
+    "Angular",
+    "Plain HTML",
+    "iframe URL",
+  ]);
+  await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
+  await expect(panel.getByTestId("bld-link")).toHaveText("Copy a link to this level");
+  await expect(panel.getByTestId("bld-reset")).toHaveText("Start again");
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/");
+  await expect(panel.locator('[part="credits"]')).toContainText("Karakuri package (MIT)");
+  await expect(panel.locator('[part="note"]')).toContainText("game, level, size");
+
+  await panel.locator("#opt-game").selectOption("grid-escape");
+  await panel.locator("#opt-level").fill("3");
+  await panel.locator('#opt-size [data-value="small"]').click();
+  await expect(page.locator("#bld-stage karakuri-board")).toHaveAttribute("level", "3");
+  await panel.getByRole("tab", { name: "iframe URL" }).click();
+  await expect(code).toContainText("embed/?game=grid-escape&level=3&size=small&lang=en");
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", "embed/?game=grid-escape&level=3&size=small&lang=en");
+  await panel.locator('[part="copy"]').click();
+  await expect.poll(() => page.evaluate(() => globalThis.copied)).toBe(await code.textContent());
+  await panel.getByTestId("bld-link").click();
+  const link = await page.evaluate(() => globalThis.copied);
+  expect(link).toBe(page.url());
+  expect(link).toContain("show=url");
+  await page.goto("about:blank");
+  await page.goto(link);
+  await expect(panel.getByRole("tab", { name: "iframe URL" })).toHaveAttribute("aria-selected", "true");
+  await expect(code).toContainText("game=grid-escape&level=3&size=small");
+  await panel.getByTestId("bld-reset").click();
+  await expect(code).toContainText("game=tube-sort&level=1&size=medium");
+});
+
+test("an invalid keyboard step clears the code until the step is fixed", async ({ page }) => {
+  await serve(page);
+  await page.goto("/builder.html?lang=en");
+  const panel = page.getByTestId("bld-embed");
+  const step = panel.locator("#opt-keyboard-step");
+  await step.fill("1.5");
+  await expect(page.getByTestId("bld-note")).toHaveText("Choose a whole keyboard step from 1 to 100.");
+  await expect(panel.locator('[part="code"]')).toHaveText("");
+  await expect(panel.locator('[part="copy"]')).toBeDisabled();
+  await step.fill("2");
+  await expect(panel.locator('[part="code"]')).toContainText('keyboard-step="2"');
+  await expect(panel.locator('[part="copy"]')).toBeEnabled();
+});
+
 test("the shared builder covers game options and every host format in Japanese", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -29,10 +116,18 @@ test("the shared builder covers game options and every host format in Japanese",
   await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage canvas")).toBeVisible();
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
-  await expect(page.locator("#bld-copy")).toHaveText("コードをコピー");
+  const panel = page.getByTestId("bld-embed");
+  await expect(panel.locator('[part="copy"]')).toHaveText("コードをコピー");
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/ja/");
+  await expect(panel.locator('[part="credits"]')).toContainText("Karakuri パッケージ（MIT）のゲームです。");
+  await expect(panel.getByTestId("bld-link")).toHaveText("このレベルへのリンクをコピー");
+  await expect(panel.getByTestId("bld-reset")).toHaveText("最初からやり直す");
+  await expect(panel.getByRole("tab")).toHaveCount(9);
   for (const format of ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
-    await page.locator(`#bld-formats [data-format="${format}"]`).click();
-    await expect(page.locator("#bld-code")).not.toHaveText("");
+    const tab = panel.locator(`[data-kind="${format}"]`);
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await expect(panel.locator('[part="code"]')).not.toHaveText("");
   }
   expect(errors).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth)).toBe(true);
@@ -156,8 +251,9 @@ test("copied iframe forwards native detail, fits a phone and ignores malformed i
   article.hostname = "article.test";
   await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage canvas")).toBeVisible();
-  await page.locator('#bld-formats [data-format="iframe"]').click();
-  const code = (await page.locator("#bld-code").textContent())
+  const panel = page.getByTestId("bld-embed");
+  await panel.getByRole("tab", { name: "iframe", exact: true }).click();
+  const code = (await panel.locator('[part="code"]').textContent())
     .replaceAll("https://johnmorrisdotca.github.io/karakuri/", `${baseURL}/`)
     .replace('loading="lazy"', "");
   await page.route(article.href, (route) =>

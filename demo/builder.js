@@ -18,6 +18,7 @@ const words = {
     makerBoard: "A playable puzzle",
     makerBoardSays: "Eight native puzzle games with pointer and keyboard play.",
     copyLink: "Copy a link to this level",
+    onlyDifferent: "The code includes the game, level, size and any other settings you change.",
     badLevel: "Choose a level that belongs to this game.",
     badStep: "Choose a whole keyboard step from 1 to 100.",
   },
@@ -33,6 +34,7 @@ const words = {
     makerBoard: "遊べるパズル",
     makerBoardSays: "8種類のパズルゲームを、ポインターやキーボードで遊べます。",
     copyLink: "このレベルへのリンクをコピー",
+    onlyDifferent: "コードにはゲーム、レベル、表示の大きさと、ほかに変更した設定が入ります。",
     badLevel: "このゲームに収録されたレベルを選んでください。",
     badStep: "キーボードの移動量は1〜100の整数で指定してください。",
   },
@@ -165,11 +167,14 @@ function problem(settings) {
   if (!Number.isInteger(step) || step < 1 || step > 100) return "badStep";
   return null;
 }
+const panel = globalThis.document.getElementById("bld-embed");
+const docsHref = (lang) => (lang === "ja" ? "docs/ja/" : "docs/");
 let mounted;
 const page = globalThis.familyLanguage({
   id: "karakuri",
   words,
-  onChange: () => {
+  onChange: (lang) => {
+    panel.docsHref = docsHref(lang);
     mounted?.draw();
   },
 });
@@ -180,6 +185,8 @@ const builder = familyEmbedBuilder({
   packageName: "@johnmorrisdotca/karakuri",
   major: VERSION.split(".")[0],
   site: "https://johnmorrisdotca.github.io/karakuri/",
+  docsHref: docsHref(page.lang),
+  credits: ({ lang }) => (lang === "ja" ? "Karakuri パッケージ（MIT）のゲームです。" : "A game from the Karakuri package (MIT)."),
   title: "Karakuri · puzzle game",
   titleJa: "からくりの埋め込み",
   options,
@@ -216,8 +223,10 @@ mounted = builder.mount({
   language: () => page,
   initial: { board: { game: "tube-sort", level: 1, size: "medium", lang: page.lang } },
   renderPreview: ({ stage, attrs, settings, note, say }) => {
-    if (problem(settings) !== null) {
-      note.textContent = say(problem(settings));
+    const error = problem(settings);
+    panel.shadowRoot.querySelector('[part="copy"]').disabled = error !== null;
+    if (error !== null) {
+      note.textContent = say(error);
       return {
         destroy() {
           // An invalid preview has no board to remove.

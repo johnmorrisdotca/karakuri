@@ -127,14 +127,18 @@ test("an invalid keyboard step clears the code until the step is fixed", async (
 
 test("the embed link disappears for an invalid level and returns with the corrected level", async ({ page }) => {
   await serve(page);
-  await page.goto("/builder.html?lang=en&game=grid-escape&level=1.5");
+  await page.goto("/builder.html?lang=en");
   const panel = page.getByTestId("bld-embed");
   const open = panel.locator('[part="open"]');
+  await panel.locator("#opt-game").selectOption("grid-escape");
+  await panel.locator('#opt-level [data-value="5"]').click();
+  await expect(open).toBeVisible();
+  await panel.locator("#opt-game").selectOption("choice-story");
   await expect(page.getByTestId("bld-note")).toHaveText("Choose a level that belongs to this game.");
   await expect(open).toBeHidden();
   await expect(open).not.toHaveAttribute("href");
   await panel.locator('#opt-level [data-value="3"]').click();
-  await expect(open).toHaveAttribute("href", "embed/?game=grid-escape&level=3&size=medium&lang=en");
+  await expect(open).toHaveAttribute("href", "embed/?game=choice-story&level=3&size=medium&lang=en");
   await expect(open).toBeVisible();
 });
 

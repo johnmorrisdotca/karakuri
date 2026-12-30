@@ -18,6 +18,7 @@ const words = {
     makerBoard: "A playable puzzle",
     makerBoardSays: "Eight native puzzle games with pointer and keyboard play.",
     copyLink: "Copy a link to this level",
+    onlyDifferent: "The code includes the game, level, size and any other settings you change.",
     badLevel: "Choose a level that belongs to this game.",
     badStep: "Choose a whole keyboard step from 1 to 100.",
   },
@@ -33,6 +34,7 @@ const words = {
     makerBoard: "遊べるパズル",
     makerBoardSays: "8種類のパズルゲームを、ポインターやキーボードで遊べます。",
     copyLink: "このレベルへのリンクをコピー",
+    onlyDifferent: "コードには、ゲーム、レベル、表示の大きさと、初期値と異なる設定が入ります。",
     badLevel: "このゲームに収録されたレベルを選んでください。",
     badStep: "キーボードの移動量は1〜100の整数で指定してください。",
   },
@@ -165,11 +167,15 @@ function problem(settings) {
   if (!Number.isInteger(step) || step < 1 || step > 100) return "badStep";
   return null;
 }
+const panel = globalThis.document.getElementById("bld-embed");
+const copy = panel.shadowRoot.querySelector('[part="copy"]');
+const docsHref = (lang) => (lang === "ja" ? "docs/ja/" : "docs/");
 let mounted;
 const page = globalThis.familyLanguage({
   id: "karakuri",
   words,
-  onChange: () => {
+  onChange: (lang) => {
+    panel.docsHref = docsHref(lang);
     mounted?.draw();
   },
 });
@@ -180,6 +186,8 @@ const builder = familyEmbedBuilder({
   packageName: "@johnmorrisdotca/karakuri",
   major: VERSION.split(".")[0],
   site: "https://johnmorrisdotca.github.io/karakuri/",
+  docsHref: docsHref(page.lang),
+  credits: ({ lang }) => (lang === "ja" ? "Karakuri パッケージ（MIT）のゲームです。" : "A game from the Karakuri package (MIT)."),
   title: "Karakuri · puzzle game",
   titleJa: "からくりの埋め込み",
   options,
@@ -203,10 +211,14 @@ const builder = familyEmbedBuilder({
         ),
     },
   },
-  code: ({ maker, format, settings }) => {
-    if (problem(settings) !== null) return null;
+  code: ({ maker, format, settings, embedAddress }) => {
+    const invalid = problem(settings) !== null;
+    const embedSettings = settings.lang === undefined ? { ...settings, lang: page.lang } : settings;
+    copy.disabled = invalid;
+    panel.openHref = invalid ? "" : embedAddress(options, embedSettings, maker);
+    if (invalid) return null;
     if ((format === "iframe" || format === "url") && settings.lang === undefined)
-      return builder.codeFor(maker, format, options, { ...settings, lang: page.lang });
+      return builder.codeFor(maker, format, options, embedSettings);
     return undefined;
   },
 });
@@ -216,8 +228,9 @@ mounted = builder.mount({
   language: () => page,
   initial: { board: { game: "tube-sort", level: 1, size: "medium", lang: page.lang } },
   renderPreview: ({ stage, attrs, settings, note, say }) => {
-    if (problem(settings) !== null) {
-      note.textContent = say(problem(settings));
+    const error = problem(settings);
+    if (error !== null) {
+      note.textContent = say(error);
       return {
         destroy() {
           // An invalid preview has no board to remove.
@@ -242,3 +255,11 @@ mounted = builder.mount({
     };
   },
 });
+// The builder flushes pending input first. Disabling Copy mid-click leaves that click in flight.
+panel.addEventListener(
+  "click",
+  (event) => {
+    if (!panel.code && event.composedPath().includes(copy)) event.stopPropagation();
+  },
+  true,
+);

@@ -37,6 +37,32 @@ test.beforeEach(async ({ page }) => {
   await serve(page);
 });
 
+for (const theme of ["light", "dark"]) {
+  test(`embed builder pictures in ${theme} for every tab`, async ({ page }, testInfo) => {
+    test.skip(!process.env.KARAKURI_BUILDER_PICTURES, "Capture the comparison pictures on request.");
+    test.skip(!["chromium-desk", "chromium-phone"].includes(testInfo.project.name), "Use one desk and one phone.");
+    await page.emulateMedia({ colorScheme: theme });
+    await page.goto(`/builder.html?lang=en&theme=${theme}`);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    await expect(page.locator("#bld-stage canvas")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const tabs = page.locator("main").getByRole("tab");
+    await expect(tabs).toHaveCount(9);
+    for (const tab of await tabs.all()) {
+      await tab.click();
+      await expect(tab).toHaveAttribute("aria-selected", "true");
+      const format = new URLSearchParams(new URL(page.url()).hash.slice(1)).get("show");
+      await page.screenshot({
+        path: testInfo.outputPath(`${theme}-${format}.png`),
+        fullPage: true,
+        animations: "disabled",
+        caret: "hide",
+        scale: "css",
+      });
+    }
+  });
+}
+
 for (const { name, path, ready, screenshot, projects } of views) {
   test(`${name} has no axe violations`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "chromium-desk", "Scan each main page once in Chromium.");

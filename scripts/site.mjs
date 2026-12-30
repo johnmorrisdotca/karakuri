@@ -126,7 +126,10 @@ writeFileSync(
 
 const bundle = (options) => build({ bundle: true, format: "esm", minify: true, logLevel: "silent", ...options });
 await bundle({
-  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
+  stdin: {
+    contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\nimport "@johnmorrisdotca/kazoku-ui/embed-panel/define";\n',
+    resolveDir: process.cwd(),
+  },
   outfile: "site/page-frame.js",
 });
 // The demo's "Put it in your page": kazoku-ui's embed panel, filled with this package's choices and code.

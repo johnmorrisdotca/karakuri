@@ -75,7 +75,7 @@ test("the builder keeps the playable preview, eleven settings, nine tabs and thr
   await expect(panel.locator('[part="note"]')).toContainText("game, level, size");
 
   await panel.locator("#opt-game").selectOption("grid-escape");
-  await panel.locator("#opt-level").fill("3");
+  await panel.locator('#opt-level [data-value="3"]').click();
   await panel.locator('#opt-size [data-value="small"]').click();
   await expect(page.locator("#bld-stage karakuri-board")).toHaveAttribute("level", "3");
   await panel.getByRole("tab", { name: "iframe URL" }).click();
@@ -127,17 +127,13 @@ test("an invalid keyboard step clears the code until the step is fixed", async (
 
 test("the embed link disappears for an invalid level and returns with the corrected level", async ({ page }) => {
   await serve(page);
-  await page.goto("/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en&game=grid-escape&level=1.5");
   const panel = page.getByTestId("bld-embed");
   const open = panel.locator('[part="open"]');
-  const level = panel.locator("#opt-level");
-  await panel.locator("#opt-game").selectOption("grid-escape");
-  await expect(open).toBeVisible();
-  await level.fill("1.5");
   await expect(page.getByTestId("bld-note")).toHaveText("Choose a level that belongs to this game.");
   await expect(open).toBeHidden();
   await expect(open).not.toHaveAttribute("href");
-  await level.fill("3");
+  await panel.locator('#opt-level [data-value="3"]').click();
   await expect(open).toHaveAttribute("href", "embed/?game=grid-escape&level=3&size=medium&lang=en");
   await expect(open).toBeVisible();
 });
